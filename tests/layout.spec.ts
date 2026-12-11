@@ -4,7 +4,7 @@ test('compact board and right-hand sheet preserve keyboard access and header dat
   page,
 }) => {
   await page.setViewportSize({ width: 1440, height: 1000 });
-  await page.goto('/');
+  await page.goto('/lab/');
   await expect(page.locator('.welcome-banner')).toHaveCount(0);
   await page
     .getByRole('navigation')
@@ -14,14 +14,12 @@ test('compact board and right-hand sheet preserve keyboard access and header dat
     path: 'test-results/compact-board.png',
     fullPage: true,
   });
-  const card = page
-    .getByRole('button')
-    .filter({
-      has: page.getByRole('heading', {
-        name: 'Собрать первый прототип',
-        exact: true,
-      }),
-    });
+  const card = page.getByRole('button').filter({
+    has: page.getByRole('heading', {
+      name: 'Собрать первый прототип',
+      exact: true,
+    }),
+  });
   await card.click();
   const sheet = page.getByRole('dialog', { name: 'Карточка задачи' });
   await expect(sheet).toBeVisible();
@@ -56,7 +54,7 @@ test('mobile sheets fit viewport and remain usable with large text', async ({
   page,
 }) => {
   await page.setViewportSize({ width: 390, height: 844 });
-  await page.goto('/');
+  await page.goto('/lab/');
   await page
     .getByRole('navigation')
     .getByRole('button', { name: 'Задачи', exact: true })

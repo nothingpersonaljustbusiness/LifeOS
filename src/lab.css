@@ -1,0 +1,42 @@
+.lab-banner {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background: #453384;
+  color: white;
+  padding: 8px 20px;
+  font-size: 12px;
+}
+.lab-banner a {
+  color: white;
+  margin-left: auto;
+  text-decoration: underline;
+}
+.lab-banner span {
+  opacity: 0.8;
+}
+@media (max-width: 600px) {
+  .lab-banner span {
+    display: none;
+  }
+}
+.lab-banner button {
+  font: inherit;
+  color: white;
+  border: 1px solid #ffffff66;
+  background: transparent;
+  border-radius: 4px;
+  padding: 3px 7px;
+  cursor: pointer;
+}
+.lab-copy {
+  padding: 12px 20px;
+  background: #fff1c7;
+  color: #172b4d;
+  font-size: 13px;
+}
+.lab-copy button {
+  margin-left: 10px;
+  padding: 6px 10px;
+  cursor: pointer;
+}

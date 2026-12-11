@@ -5,7 +5,7 @@ test('project → task → subtask → comment → completion → persistence', 
 }) => {
   const errors: string[] = [];
   page.on('pageerror', (e) => errors.push(e.message));
-  await page.goto('/');
+  await page.goto('/lab/');
   await page
     .getByRole('navigation')
     .getByRole('button', { name: 'Проекты', exact: true })
@@ -82,7 +82,7 @@ test('project → task → subtask → comment → completion → persistence', 
     page.getByRole('button', { name: 'Проверить вложенность', exact: true }),
   ).toBeVisible();
   const stored = await page.evaluate(() =>
-    JSON.parse(localStorage.getItem('lifeos.v1')!),
+    JSON.parse(localStorage.getItem('lifeos.lab.v1')!),
   );
   expect(
     stored.tasks.find(
@@ -95,7 +95,7 @@ test('project → task → subtask → comment → completion → persistence', 
 test('backlog conversion is recorded once and appears in feed', async ({
   page,
 }) => {
-  await page.goto('/');
+  await page.goto('/lab/');
   await page
     .getByRole('navigation')
     .getByRole('button', { name: 'Лента', exact: true })
@@ -131,7 +131,7 @@ test('RSS renders text safely and exposes API failures', async ({ page }) => {
       body: '<rss><channel><item><title>&lt;img src=x onerror=alert(1)&gt;</title><link>https://example.com/news</link></item><item><title>Bad link</title><link>javascript:alert(1)</link></item></channel></rss>',
     }),
   );
-  await page.goto('/');
+  await page.goto('/lab/');
   await page
     .getByRole('navigation')
     .getByRole('button', { name: 'Новости', exact: true })
@@ -153,10 +153,10 @@ test('RSS renders text safely and exposes API failures', async ({ page }) => {
 
 test('mobile navigation and no page-level overflow', async ({ page }) => {
   await page.setViewportSize({ width: 1440, height: 1050 });
-  await page.goto('/');
+  await page.goto('/lab/');
   await page.screenshot({ path: 'test-results/desktop.png', fullPage: true });
   await page.setViewportSize({ width: 390, height: 844 });
-  await page.goto('/');
+  await page.goto('/lab/');
   for (const name of [
     'Дашборд',
     'Задачи',

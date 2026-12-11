@@ -1,6 +1,8 @@
 import { useRef, useState } from 'react';
 import { seed, migrate, type State } from './model';
-const KEY = 'lifeos.v1';
+const KEY = /^\/lab(?:\/|$)/.test(location.pathname)
+  ? 'lifeos.lab.v1'
+  : 'lifeos.v1';
 export function useWorkspace() {
   const [initial] = useState(() => {
     let raw: string | null = null;

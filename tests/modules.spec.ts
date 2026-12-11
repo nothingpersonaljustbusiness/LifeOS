@@ -4,7 +4,7 @@ test('KPI acceptance, shared bonus, end-of-month calculation and paid history', 
   page,
 }) => {
   await page.clock.install({ time: new Date('2026-03-15T12:00:00Z') });
-  await page.goto('/');
+  await page.goto('/lab/');
   await page
     .getByRole('button', { name: 'Команда и KPI', exact: true })
     .click();
@@ -37,7 +37,7 @@ test('KPI acceptance, shared bonus, end-of-month calculation and paid history', 
   await page.getByRole('button', { name: 'Подтверждаю полную оплату' }).click();
   await expect(page.getByText(/Месяц оплачен/)).toBeVisible();
   const saved = await page.evaluate(() =>
-    JSON.parse(localStorage.getItem('lifeos.v1')!),
+    JSON.parse(localStorage.getItem('lifeos.lab.v1')!),
   );
   expect(saved.payrolls[0].bonusCents).toBe(10000);
   expect(saved.payrolls[0].paidAt).toBe('2026-04-02');
@@ -64,7 +64,7 @@ test('article ↔ manual post, calendar, Telegram import and no duplicate on res
       }),
     }),
   );
-  await page.goto('/');
+  await page.goto('/lab/');
   await page
     .getByRole('button', { name: 'Контент и Telegram', exact: true })
     .click();
@@ -95,7 +95,7 @@ test('article ↔ manual post, calendar, Telegram import and no duplicate on res
     page.getByRole('button', { name: 'Обновить посты' }),
   ).toBeEnabled();
   const saved = await page.evaluate(() =>
-    JSON.parse(localStorage.getItem('lifeos.v1')!),
+    JSON.parse(localStorage.getItem('lifeos.lab.v1')!),
   );
   expect(
     saved.posts.filter((p: { telegramKey?: string }) => p.telegramKey),
@@ -107,7 +107,7 @@ test('article ↔ manual post, calendar, Telegram import and no duplicate on res
 test('review workflow logs description, tags, coauthors and monthly task views', async ({
   page,
 }) => {
-  await page.goto('/');
+  await page.goto('/lab/');
   await page
     .getByRole('navigation')
     .getByRole('button', { name: 'Задачи', exact: true })
@@ -153,7 +153,7 @@ test('review workflow logs description, tags, coauthors and monthly task views',
 
 test('new modules fit mobile viewport', async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
-  await page.goto('/');
+  await page.goto('/lab/');
   for (const name of ['Команда и KPI', 'Контент и Telegram']) {
     await page.getByRole('button', { name, exact: true }).click();
     expect(
