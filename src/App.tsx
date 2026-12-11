@@ -37,6 +37,7 @@ import {
   overdue,
   changeStage,
   type Task,
+  type State,
   type Project,
 } from './lib/model';
 import Modal from './components/Modal';
@@ -52,6 +53,57 @@ const nav = [
   { id: 'settings', label: 'Настройки', icon: Settings },
 ] as const;
 type Page = (typeof nav)[number]['id'] | 'team' | 'content';
+function TaskCard({
+  t,
+  compact = false,
+  state,
+  openTask,
+}: {
+  t: Task;
+  compact?: boolean;
+  state: State;
+  openTask: (id: string) => void;
+}) {
+  const project = state.projects.find((p) => p.id === t.projectId);
+  return (
+    <button
+      className={'task-card ' + (compact ? 'compact' : '')}
+      onClick={(event) => {
+        event.currentTarget.focus();
+        openTask(t.id);
+      }}
+      draggable={!compact}
+      onDragStart={(e) => e.dataTransfer.setData('text/plain', t.id)}
+    >
+      <div className="card-top">
+        <span className="project-label">
+          <i style={{ background: project?.color }} />
+          {project?.title}
+        </span>
+        {t.priority === 'Высокий' && (
+          <span className="priority">Приоритет</span>
+        )}
+      </div>
+      <h3>
+        {t.parentId && <span className="muted">↳ </span>}
+        {t.title}
+      </h3>
+      <div className="card-bottom">
+        <span className={overdue(t) ? 'late' : ''}>
+          <CalendarDays size={13} />
+          {dateLabel(t.due)}
+        </span>
+        <span className="card-right">
+          {state.entries.some(
+            (e) => e.taskId === t.id && e.kind === 'comment',
+          ) && <MessageCircle size={14} />}
+          <span className="card-owner">{t.owner || 'Не назначен'}</span>
+        </span>
+      </div>
+    </button>
+  );
+}
+
 export default function App() {
   const { state, update, error, backup } = useWorkspace();
   const [page, setPage] = useState<Page>('dashboard'),
@@ -180,43 +232,6 @@ export default function App() {
       'text/csv;charset=utf-8',
     );
   }
-  function TaskCard({ t, compact = false }: { t: Task; compact?: boolean }) {
-    const project = state.projects.find((p) => p.id === t.projectId);
-    return (
-      <button
-        className={'task-card ' + (compact ? 'compact' : '')}
-        onClick={() => setSelected(t.id)}
-        draggable={!compact}
-        onDragStart={(e) => e.dataTransfer.setData('text/plain', t.id)}
-      >
-        <div className="card-top">
-          <span className="project-label">
-            <i style={{ background: project?.color }} />
-            {project?.title}
-          </span>
-          {t.priority === 'Высокий' && (
-            <span className="priority">Приоритет</span>
-          )}
-        </div>
-        <h3>
-          {t.parentId && <span className="muted">↳ </span>}
-          {t.title}
-        </h3>
-        <div className="card-bottom">
-          <span className={overdue(t) ? 'late' : ''}>
-            <CalendarDays size={13} />
-            {dateLabel(t.due)}
-          </span>
-          <span className="card-right">
-            {state.entries.some(
-              (e) => e.taskId === t.id && e.kind === 'comment',
-            ) && <MessageCircle size={14} />}
-            <span className="avatar small">{t.owner?.slice(0, 2) || '—'}</span>
-          </span>
-        </div>
-      </button>
-    );
-  }
   function ProjectCard({ p }: { p: Project }) {
     const tasks = state.tasks.filter((t) => t.projectId === p.id),
       count = tasks.filter((t) => t.stage === 'Готово').length,
@@ -253,7 +268,7 @@ export default function App() {
   }
   const activity = [...state.entries].reverse();
   return (
-    <div className="app-shell">
+    <div className={'app-shell page-' + page}>
       <header className="topbar">
         <button className="brand" onClick={() => navigate('dashboard')}>
           <span className="brand-mark">
@@ -261,9 +276,26 @@ export default function App() {
           </span>
           Life<span>OS</span>
         </button>
-        <span className="workspace-name">
-          Личное пространство <ChevronRight size={12} />
-        </span>
+        <div className="module-links">
+          <button
+            className={page === 'dashboard' ? 'active' : ''}
+            onClick={() => navigate('dashboard')}
+          >
+            Статистика
+          </button>
+          <button
+            className={page === 'team' ? 'active' : ''}
+            onClick={() => navigate('team')}
+          >
+            Команда и KPI
+          </button>
+          <button
+            className={page === 'content' ? 'active' : ''}
+            onClick={() => navigate('content')}
+          >
+            Контент и Telegram
+          </button>
+        </div>
         <div className="topbar-right">
           <span className="local-status">
             <i />
@@ -282,31 +314,15 @@ export default function App() {
         )}
         <div className="page-heading">
           <div>
-            <span className="eyebrow">МОЁ ПРОСТРАНСТВО</span>
             <h1>
               {page === 'dashboard'
-                ? 'Всё под рукой.'
+                ? 'Обзор'
                 : page === 'team'
                   ? 'Команда и KPI'
                   : page === 'content'
                     ? 'Контент и статьи'
                     : nav.find((n) => n.id === page)?.label}
             </h1>
-            <p className="subtitle">
-              {
-                {
-                  dashboard:
-                    'Ясная картина. Спокойный фокус. Твои проекты в движении.',
-                  tasks: 'От первой идеи до готового результата.',
-                  projects: 'Большие планы складываются из небольших шагов.',
-                  news: 'Всё важное из источников, которые выбираешь ты.',
-                  feed: 'Контекст работы и место для будущих идей.',
-                  settings: 'Твоё пространство — твои правила.',
-                  team: 'Цели, результаты и прозрачный расчет.',
-                  content: 'Все публикации и связи между ними.',
-                }[page]
-              }
-            </p>
           </div>
           {!['news', 'settings', 'feed', 'team', 'content'].includes(page) && (
             <button
@@ -321,20 +337,6 @@ export default function App() {
             </button>
           )}
         </div>
-        <div className="module-links">
-          <button
-            className={page === 'team' ? 'active' : ''}
-            onClick={() => navigate('team')}
-          >
-            Команда и KPI <ArrowUpRight size={14} />
-          </button>
-          <button
-            className={page === 'content' ? 'active' : ''}
-            onClick={() => navigate('content')}
-          >
-            Контент и Telegram <ArrowUpRight size={14} />
-          </button>
-        </div>
         {page === 'team' && (
           <Team state={state} update={update} openTask={setSelected} />
         )}
@@ -343,39 +345,6 @@ export default function App() {
         )}
         {page === 'dashboard' && (
           <>
-            <section className="welcome-banner">
-              <div>
-                <span className="pill">
-                  <Sparkles size={13} /> МЕСТО ДЛЯ ВАЖНОГО
-                </span>
-                <h2>
-                  Меньше переключений.
-                  <br />
-                  Больше движения.
-                </h2>
-                <p>Проекты, люди и идеи — в одном пространстве.</p>
-                <button onClick={() => navigate('tasks')}>
-                  Перейти к задачам <ArrowRight size={16} />
-                </button>
-              </div>
-              <div className="orbit-art" aria-hidden="true">
-                <div className="orbit orbit-one" />
-                <div className="orbit orbit-two" />
-                <div className="orbit orbit-three" />
-                <div className="orbit-center">
-                  <Layers size={42} strokeWidth={1.3} />
-                </div>
-                <span className="orbit-badge badge-a">
-                  <Check size={20} />
-                </span>
-                <span className="orbit-badge badge-b">
-                  <FolderKanban size={22} />
-                </span>
-                <span className="orbit-badge badge-c">
-                  <Sparkles size={20} />
-                </span>
-              </div>
-            </section>
             <div className="metrics">
               {[
                 {
@@ -413,7 +382,6 @@ export default function App() {
                   </span>
                   <span className="metric-label">{m.label}</span>
                   <strong>{m.value}</strong>
-                  <small>{m.hint}</small>
                 </div>
               ))}
             </div>
@@ -661,7 +629,13 @@ export default function App() {
                     {filtered
                       .filter((t) => t.stage === stage)
                       .map((t) => (
-                        <TaskCard key={t.id} t={t} compact={mode === 'list'} />
+                        <TaskCard
+                          key={t.id}
+                          t={t}
+                          state={state}
+                          openTask={setSelected}
+                          compact={mode === 'list'}
+                        />
                       ))}
                     {!filtered.some((t) => t.stage === stage) && (
                       <div className="column-empty">Пока нет задач</div>
@@ -924,7 +898,7 @@ export default function App() {
               <h2>Основа LifeOS</h2>
               <p className="muted">React · TypeScript · Cloudflare Pages</p>
               <p className="footnote">
-                Версия 0.2 · Демонстрационные проекты можно использовать для
+                Версия 0.3 · Демонстрационные проекты можно использовать для
                 знакомства с интерфейсом. Платных API и ИИ-вызовов нет.
               </p>
             </section>

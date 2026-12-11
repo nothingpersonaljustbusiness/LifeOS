@@ -1,0 +1,1324 @@
+/* Compact workspace: system typography, quiet surfaces, explicit hierarchy. */
+:root {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  font-size: 15px;
+  color: #202124;
+  background: #f5f5f7;
+  --muted: #62666d;
+  --line: #dedee3;
+  --blue: #006bd6;
+}
+body {
+  font-size: 15px;
+  line-height: 1.45;
+}
+button,
+input,
+select,
+textarea {
+  font-size: 14px;
+}
+input,
+select,
+textarea {
+  padding: 8px 10px;
+  border-color: #d2d3d8;
+  border-radius: 7px;
+  color: #242629;
+}
+input,
+select {
+  min-height: 36px;
+}
+textarea {
+  min-height: 76px;
+}
+label,
+label input,
+label select,
+label textarea {
+  font-size: 14px;
+  color: #41454d;
+}
+label {
+  gap: 5px;
+}
+small {
+  font-size: 12px;
+}
+h1 {
+  font-size: 26px;
+  line-height: 1.2;
+  letter-spacing: -0.7px;
+  margin: 0;
+  font-weight: 650;
+}
+h2 {
+  font-size: 18px;
+  letter-spacing: -0.3px;
+}
+h3 {
+  font-size: 15px;
+}
+.muted {
+  color: #62666d;
+}
+.eyebrow {
+  font-size: 12px;
+  letter-spacing: 0.5px;
+  color: #5e646f;
+}
+.footnote {
+  font-size: 13px;
+  color: #656c76;
+  line-height: 1.45;
+  margin-top: 12px;
+}
+.tiny {
+  font-size: 12px;
+  letter-spacing: 0;
+}
+.spaced {
+  margin-top: 16px;
+}
+.topbar {
+  height: 56px;
+  padding: 0 24px;
+  gap: 28px;
+  background: #fafafbec;
+  border-bottom: 1px solid #d9d9df;
+  position: sticky;
+  top: 0;
+  z-index: 15;
+  backdrop-filter: blur(16px);
+}
+.brand {
+  font-size: 21px;
+}
+.brand-mark {
+  width: 29px;
+  height: 29px;
+  border-radius: 7px;
+  margin-right: 9px;
+}
+.topbar-right {
+  gap: 14px;
+}
+.local-status {
+  font-size: 12px;
+  color: #636973;
+}
+.avatar {
+  font-size: 13px;
+}
+.module-links {
+  display: flex;
+  gap: 4px;
+  align-items: center;
+  margin: 0;
+}
+.module-links button {
+  border: 0;
+  background: transparent;
+  border-radius: 6px;
+  box-shadow: none;
+  color: #555b65;
+  font-size: 14px;
+  font-weight: 500;
+  padding: 7px 11px;
+  gap: 6px;
+  min-height: 34px;
+}
+.module-links button.active {
+  background: #e5e6eb;
+  color: #202124;
+  border: 0;
+}
+.module-links button:hover {
+  background: #e9eaee;
+}
+main {
+  max-width: 1680px;
+  padding: 20px 24px 100px;
+}
+.page-heading {
+  margin-bottom: 18px;
+  gap: 16px;
+  align-items: center;
+  min-height: 36px;
+}
+.primary,
+.secondary {
+  font-size: 14px;
+  padding: 8px 12px;
+  border-radius: 7px;
+  min-height: 36px;
+  box-shadow: none;
+}
+.primary {
+  background: #0071e3;
+}
+.primary:hover {
+  background: #0063c6;
+}
+.secondary {
+  border-color: #d6d8de;
+}
+.text-button {
+  font-size: 14px;
+  gap: 6px;
+}
+.icon-button {
+  min-width: 36px;
+  min-height: 36px;
+  padding: 8px;
+  border-radius: 7px;
+  color: #59616c;
+}
+.segmented {
+  background: #e7e8ec;
+  border-radius: 7px;
+  padding: 3px;
+  gap: 2px;
+}
+.segmented button {
+  font-size: 14px;
+  border-radius: 5px;
+  min-height: 30px;
+  padding: 5px 10px;
+  color: #59616d;
+}
+.segmented button[aria-pressed='true'] {
+  color: #202124;
+  box-shadow: 0 1px 3px #00000014;
+}
+.count {
+  font-size: 12px;
+  color: #555d68;
+  background: #e3e5ea;
+  border-radius: 4px;
+  min-width: 22px;
+  padding: 2px 5px;
+}
+.panel {
+  padding: 16px;
+  border: 1px solid #dedfe4;
+  border-radius: 10px;
+  box-shadow: none;
+}
+.panel h2,
+.panel .section-heading h2 {
+  font-size: 17px;
+}
+.section-heading {
+  margin-bottom: 12px;
+}
+.section-heading h2 {
+  font-size: 18px;
+}
+.section-heading p {
+  font-size: 14px;
+}
+.notice {
+  font-size: 13px;
+  line-height: 1.45;
+  padding: 10px 12px;
+  border-radius: 7px;
+  margin-bottom: 16px;
+}
+.error {
+  font-size: 13px;
+}
+.page-footer {
+  display: none;
+}
+/* Board borrows the tight columns and straightforward hierarchy of Kanban-demo. */
+.toolbar {
+  gap: 8px;
+  margin-bottom: 14px;
+}
+.toolbar input,
+.toolbar select {
+  font-size: 14px;
+}
+.toolbar .search {
+  max-width: 360px;
+  min-width: 180px;
+  padding-left: 9px;
+  border-color: #d6d8df;
+  border-radius: 7px;
+}
+.search input {
+  min-height: 36px;
+  padding: 7px 9px;
+}
+.toolbar .segmented {
+  margin-left: auto;
+}
+.kanban {
+  grid-template-columns: repeat(5, minmax(215px, 1fr));
+  gap: 10px;
+  padding-bottom: 10px;
+  align-items: start;
+}
+.kanban-column {
+  background: #ebecf0;
+  border: 1px solid #e0e1e6;
+  border-radius: 9px;
+  padding: 9px;
+  min-height: 240px;
+}
+.column-heading {
+  gap: 7px;
+  margin: 3px 1px 11px;
+}
+.column-heading h2 {
+  font-size: 14px;
+  letter-spacing: -0.2px;
+  white-space: nowrap;
+}
+.status-ring {
+  width: 10px;
+  height: 10px;
+  border-width: 2px;
+}
+.task-card {
+  padding: 11px;
+  margin: 0 0 8px;
+  border-radius: 7px;
+  border: 1px solid #d9dce2;
+  background: #fff;
+  box-shadow: 0 1px 2px #00000003;
+}
+.task-card:hover {
+  border-color: #8fadd6;
+  box-shadow: 0 2px 7px #172f4b09;
+}
+.task-card h3 {
+  font-size: 15px;
+  font-weight: 550;
+  line-height: 1.35;
+  letter-spacing: -0.15px;
+  margin: 8px 0 12px;
+}
+.project-label {
+  font-size: 12px;
+  color: #606873;
+  gap: 5px;
+}
+.priority {
+  font-size: 11px;
+  color: #a83c31;
+  background: #fff0ed;
+  padding: 2px 5px;
+  flex-shrink: 0;
+}
+.card-top {
+  flex-wrap: wrap;
+  justify-content: flex-start;
+  gap: 6px;
+}
+.card-bottom > span {
+  font-size: 12px;
+  color: #626974;
+  gap: 5px;
+}
+.card-owner {
+  font-size: 12px;
+  max-width: 100px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: #434b58;
+}
+.card-right {
+  gap: 6px !important;
+}
+.avatar.small {
+  width: 24px;
+  height: 24px;
+  font-size: 11px;
+  background: #e9edf5;
+  color: #536174;
+}
+.column-empty {
+  font-size: 13px;
+  color: #727986;
+  border-color: #cdd1db;
+  padding: 17px 7px;
+  border-radius: 6px;
+}
+.task-list .kanban-column {
+  padding: 10px;
+  margin-bottom: 12px;
+}
+.task-list .task-card {
+  display: grid;
+  grid-template-columns: 170px 1fr 180px;
+  align-items: center;
+  gap: 16px;
+  padding: 9px 12px;
+}
+.task-list .task-card h3 {
+  margin: 0;
+}
+.task-list .card-top {
+  gap: 4px;
+}
+/* Overview is data first. */
+.metrics {
+  gap: 12px;
+  margin-bottom: 20px;
+}
+.metric {
+  border-radius: 9px;
+  padding: 14px 16px;
+  gap: 6px;
+  border-color: #dedfe4;
+  box-shadow: none;
+}
+.metric-label {
+  font-size: 14px;
+  color: #535c69;
+}
+.metric strong {
+  font-size: 28px;
+  letter-spacing: -0.6px;
+  line-height: 1.2;
+}
+.metric-icon {
+  top: 12px;
+  right: 12px;
+  padding: 5px;
+  border-radius: 6px;
+}
+.project-grid {
+  gap: 12px;
+}
+.project-card {
+  padding: 15px;
+  border-radius: 9px;
+  border-color: #dedfe4;
+}
+.project-card:hover {
+  transform: none;
+  box-shadow: 0 2px 8px #00000008;
+}
+.project-card-top {
+  margin-bottom: 10px;
+}
+.project-icon {
+  width: 32px;
+  height: 32px;
+  border-radius: 7px;
+}
+.project-card h3 {
+  font-size: 16px;
+  margin-bottom: 4px;
+}
+.project-card p {
+  font-size: 13px;
+  color: #626a77;
+  min-height: 0;
+}
+.project-card small {
+  font-size: 12px;
+  color: #626a77;
+}
+.progress-label {
+  font-size: 12px;
+  color: #606977;
+  margin: 12px 0 6px;
+}
+.progress-label b {
+  color: #4f5968;
+}
+.progress {
+  height: 4px;
+}
+.new-project {
+  min-height: 160px;
+  font-size: 14px;
+  gap: 9px;
+  border-radius: 9px;
+}
+.dashboard-bottom {
+  margin-top: 16px;
+  gap: 16px;
+}
+.radar-row {
+  padding: 10px 0;
+  gap: 10px;
+}
+.radar-row b {
+  font-size: 14px;
+  line-height: 1.4;
+}
+.radar-row small {
+  font-size: 12px;
+  color: #666f7b;
+  margin-top: 3px;
+}
+.radar-row time {
+  font-size: 12px;
+  color: #586271;
+}
+.activity-mini {
+  padding: 10px 0;
+  gap: 9px;
+}
+.activity-mini b {
+  font-size: 14px;
+  line-height: 1.4;
+}
+.activity-mini small {
+  font-size: 12px;
+  color: #666f7b;
+  margin-top: 4px;
+}
+.analytics-row {
+  font-size: 14px;
+  padding: 12px 0;
+}
+.analytics-row > span {
+  color: #5a6473;
+}
+.bar-chart {
+  height: 155px;
+  padding-top: 10px;
+}
+.bars span,
+.bar-group > small {
+  font-size: 12px;
+  color: #596675;
+}
+/* Preserve the requested small bottom navigation, without a floating ornamental frame. */
+.dock {
+  bottom: 12px;
+  gap: 2px;
+  padding: 5px 7px;
+  border-radius: 13px;
+  border: 1px solid #d4d6de;
+  box-shadow: 0 3px 15px #101c3212;
+  background: #fafafaf5;
+}
+.dock button {
+  min-width: 76px;
+  padding: 7px 10px 8px;
+  gap: 4px;
+  border-radius: 8px;
+  font-size: 12px;
+  color: #545f70;
+}
+.dock button[aria-current] {
+  background: #e6eefb;
+  color: #0069cf;
+}
+.dock button i {
+  display: none;
+}
+/* Side sheets keep the board in view. Native dialog supplies keyboard semantics. */
+dialog.side-sheet {
+  position: fixed;
+  inset: 0 0 0 auto;
+  margin: 0;
+  width: min(700px, 100vw);
+  max-width: 100vw;
+  height: 100dvh;
+  max-height: 100dvh;
+  padding: 0;
+  border: 0;
+  border-left: 1px solid #d5d8df;
+  border-radius: 0;
+  background: #fff;
+  box-shadow: -10px 0 36px #1b273214;
+  overflow: hidden;
+  color: #242629;
+}
+dialog.side-sheet[open] {
+  display: flex;
+  flex-direction: column;
+  animation: sheet-enter 0.18s ease-out;
+}
+dialog.side-sheet::backdrop {
+  background: #18202b20;
+  backdrop-filter: none;
+}
+@keyframes sheet-enter {
+  from {
+    transform: translateX(100%);
+  }
+  to {
+    transform: translateX(0);
+  }
+}
+.side-sheet .modal-head {
+  position: relative;
+  flex-shrink: 0;
+  padding: 10px 18px;
+  min-height: 55px;
+  background: #f9f9fb;
+  border-bottom: 1px solid #dfe1e6;
+}
+.modal-head h2 {
+  font-size: 15px;
+  font-weight: 600;
+  color: #4a5361;
+}
+.sheet-scroll {
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  flex: 1;
+  scrollbar-gutter: stable;
+}
+.task-detail {
+  padding: 0;
+}
+.task-header {
+  padding: 17px 20px 15px;
+  background: #fafafb;
+  border-bottom: 1px solid #dfe1e6;
+}
+.task-header > .eyebrow {
+  font-size: 13px;
+  letter-spacing: 0;
+  color: #596674;
+}
+.title-input {
+  font-size: 23px;
+  font-weight: 600;
+  line-height: 1.3;
+  padding: 8px 0;
+  margin: 3px 0 10px;
+  min-height: 40px;
+  letter-spacing: -0.6px;
+  color: #20242a;
+}
+.task-people {
+  display: grid;
+  grid-template-columns: 180px 1fr;
+  gap: 16px;
+  align-items: start;
+}
+.task-people label {
+  font-size: 13px;
+}
+.task-people select {
+  font-size: 14px;
+}
+.collaborators-field {
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  min-width: 0;
+  margin: 0;
+}
+.collaborators-field legend {
+  font-size: 13px;
+  color: #41454d;
+  padding: 0;
+  margin-bottom: 4px;
+}
+.collaborator-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+}
+.collaborator-chips .check-label {
+  padding: 5px 7px;
+  border: 1px solid #d5d9e1;
+  background: #fff;
+  border-radius: 6px;
+  font-size: 12px;
+  gap: 5px;
+  color: #596473;
+  min-height: 30px;
+}
+.collaborator-chips .check-label:has(input:checked) {
+  background: #eaf2ff;
+  border-color: #97b9e8;
+  color: #185391;
+}
+.collaborator-chips input {
+  width: 13px;
+  height: 13px;
+  min-height: 0;
+  margin: 0;
+}
+.task-header-stats {
+  display: grid;
+  grid-template-columns: 1.25fr 1fr 1fr;
+  gap: 12px;
+  padding: 12px 0;
+  margin-top: 12px;
+  border-top: 1px solid #e1e3e9;
+  border-bottom: 1px solid #e1e3e9;
+}
+.task-header-stats > div {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.task-header-stats span {
+  font-size: 12px;
+  color: #626c79;
+}
+.task-header-stats strong {
+  font-size: 15px;
+  white-space: nowrap;
+  color: #242d39;
+  font-weight: 600;
+}
+.task-detail .task-properties {
+  grid-template-columns: 1.15fr 1fr 1fr;
+  gap: 12px;
+  margin: 12px 0 0;
+}
+.task-properties label {
+  font-size: 13px;
+}
+.task-properties input,
+.task-properties select {
+  font-size: 14px;
+  min-width: 0;
+  width: 100%;
+}
+.task-body {
+  padding: 18px 20px 28px;
+}
+.task-body > label {
+  font-weight: 500;
+}
+.task-body textarea {
+  font-size: 15px;
+  font-weight: 400;
+  line-height: 1.5;
+}
+.task-detail h3 {
+  font-size: 15px;
+  margin: 18px 0 10px;
+}
+.task-detail .form-grid {
+  margin: 12px 0;
+}
+.task-workflow {
+  margin-top: 12px;
+  padding: 10px 12px;
+  border-radius: 7px;
+  background: #f5f7fa;
+  border-color: #e0e4eb;
+}
+.task-workflow > span {
+  font-size: 13px;
+  color: #525e70;
+  margin-bottom: 8px;
+}
+.task-workflow > small {
+  font-size: 12px;
+  color: #626d7c;
+  margin-top: 8px;
+}
+.task-workflow .primary,
+.task-workflow .secondary {
+  font-size: 13px;
+  min-height: 32px;
+  padding: 6px 10px;
+}
+.inline-form {
+  padding: 2px;
+  margin: 9px 0;
+  border-radius: 7px;
+  border-color: #dce0e8;
+}
+.inline-form input {
+  font-size: 14px;
+  padding: 8px 9px;
+  min-height: 36px;
+}
+.subtask {
+  padding: 8px 0;
+  font-size: 14px;
+}
+.subtask .text-button {
+  color: #344155;
+  font-size: 14px;
+}
+.check {
+  width: 19px;
+  height: 19px;
+}
+.attachment {
+  font-size: 14px;
+  padding: 9px 11px;
+}
+.detail-tabs {
+  margin: 18px 0 8px;
+}
+.comment {
+  margin: 12px 0;
+}
+.comment p {
+  font-size: 15px;
+  line-height: 1.5;
+  margin-top: 4px;
+}
+.comment small {
+  font-size: 12px;
+  color: #636e7e;
+}
+.comments > .muted {
+  font-size: 14px;
+}
+.editor-form {
+  padding: 18px 20px;
+  gap: 14px;
+}
+.editor-form p {
+  font-size: 14px;
+}
+.side-sheet .task-detail:not(:has(.task-header)) {
+  padding: 18px 20px;
+}
+.side-sheet .no-padding {
+  padding: 0;
+}
+fieldset {
+  border-radius: 7px;
+  padding: 10px;
+}
+legend {
+  font-size: 13px;
+}
+.check-label {
+  font-size: 14px;
+  color: #414d60;
+}
+/* The remaining modules use the same density and legible secondary text. */
+.module-header {
+  margin-bottom: 16px;
+  gap: 14px;
+}
+.module-header .eyebrow {
+  display: none;
+}
+.module-header h2 {
+  font-size: 20px;
+  margin: 0;
+}
+.module-header:has(.module-tabs) > div:first-child {
+  display: none;
+}
+.module-tabs {
+  margin: 0;
+}
+.employee-hero {
+  padding: 14px;
+  gap: 14px;
+  margin-bottom: 14px;
+}
+.employee-avatar {
+  height: 44px;
+  width: 44px;
+  border-radius: 9px;
+}
+.employee-hero p {
+  font-size: 14px;
+  color: #59677a;
+  margin-top: 4px;
+}
+.business-metrics strong {
+  font-size: 25px;
+}
+.goal-row {
+  padding: 12px 0;
+}
+.goal-row > div:first-child {
+  font-size: 14px;
+}
+.goal-row > div > span,
+.goal-row small {
+  color: #5d6979;
+}
+.rate-row {
+  font-size: 14px;
+  padding-top: 12px;
+  margin-top: 12px;
+}
+.rate-row input {
+  font-size: 14px;
+}
+.results-grid,
+.content-grid {
+  gap: 14px;
+  margin-top: 14px;
+}
+.result-card > p,
+.result-card > a,
+.result-lines {
+  font-size: 14px;
+}
+.result-card .pill,
+.pill {
+  font-size: 12px;
+  letter-spacing: 0;
+  color: #4d5e78;
+  background: #edf1f7;
+}
+.result-card .section-heading > span:last-child {
+  font-size: 16px;
+}
+.payroll-total {
+  gap: 24px;
+  margin: 20px 0;
+}
+.payroll-total span {
+  font-size: 14px;
+  color: #606b7c;
+}
+.payroll-total b {
+  font-size: 24px;
+}
+.source-row,
+.source-row small {
+  font-size: 13px;
+  color: #5c6878;
+}
+.source-form input {
+  font-size: 14px;
+}
+.settings-grid p {
+  font-size: 14px;
+  margin: 10px 0 14px;
+}
+.settings-grid h3 {
+  font-size: 15px;
+}
+.integration {
+  gap: 12px;
+  margin-top: 16px;
+}
+.integration p,
+.integration small {
+  font-size: 13px;
+  color: #616d80;
+}
+.feed-card {
+  padding: 15px;
+  gap: 12px;
+  margin-bottom: 10px;
+  border-color: #dce0e6;
+  border-radius: 9px;
+}
+.feed-card small {
+  font-size: 12px;
+  color: #626f81;
+}
+.feed-card h3 {
+  font-size: 15px;
+  margin: 6px 0 10px;
+}
+.feed-icon {
+  height: 34px;
+  width: 34px;
+  border-radius: 8px;
+}
+.task-reference {
+  font-size: 13px;
+  color: #536580;
+  padding: 6px 8px;
+}
+.idea-form {
+  margin-bottom: 14px;
+  padding: 12px;
+}
+.ideas {
+  gap: 14px;
+}
+.idea h3 {
+  margin: 8px 0 14px;
+  font-size: 16px;
+}
+.content-card {
+  padding: 0;
+  border-radius: 9px;
+}
+.content-card-body {
+  padding: 14px;
+}
+.content-card-body h3 {
+  font-size: 16px;
+  margin: 7px 0;
+}
+.content-card-body p {
+  font-size: 14px;
+  color: #616e82;
+}
+.content-card-body > small {
+  font-size: 12px;
+  color: #606d80;
+  margin-top: 12px;
+}
+.post-text {
+  font-size: 15px;
+  margin: 14px 0;
+}
+.telegram-setup {
+  padding: 20px;
+}
+.telegram-setup > p,
+.telegram-setup ol {
+  font-size: 14px;
+  color: #5a687c;
+}
+.telegram-setup h2 {
+  font-size: 22px;
+  margin: 16px 0 10px;
+}
+.telegram-setup .empty-icon {
+  display: none;
+}
+.table-scroll table {
+  font-size: 14px;
+}
+th {
+  font-size: 12px;
+  color: #616d7f;
+  letter-spacing: 0;
+  text-transform: none;
+  padding: 10px;
+  font-weight: 600;
+}
+td {
+  font-size: 14px;
+  color: #45546b;
+  padding: 10px;
+  min-width: 90px;
+}
+.weekday {
+  font-size: 13px;
+  color: #616e81;
+  padding: 8px;
+}
+.calendar-day {
+  min-height: 105px;
+}
+.calendar-day time {
+  font-size: 13px;
+  color: #58677d;
+}
+.calendar-item b {
+  font-size: 13px;
+  color: #325580;
+}
+.calendar-item small {
+  font-size: 12px;
+  color: #566c8b;
+}
+.news-card small,
+.news-card > span {
+  font-size: 13px;
+  color: #596980;
+}
+.news-card h3 {
+  font-size: 16px;
+  margin: 10px 0 16px;
+}
+.empty-state {
+  padding: 40px 16px;
+}
+.empty-state p {
+  font-size: 14px;
+  color: #667184;
+}
+.empty-state h2 {
+  font-size: 19px;
+  margin: 14px 0 8px;
+}
+@media (max-width: 1000px) {
+  .local-status {
+    display: none;
+  }
+  .topbar {
+    gap: 18px;
+  }
+  .module-links button {
+    padding: 7px 8px;
+    font-size: 13px;
+  }
+  .task-list .task-card {
+    grid-template-columns: 130px 1fr 160px;
+  }
+  .kanban {
+    grid-template-columns: repeat(5, 240px);
+  }
+}
+@media (max-width: 600px) {
+  .topbar {
+    height: auto;
+    min-height: 54px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0;
+    padding: 10px 14px 0;
+  }
+  .brand {
+    font-size: 20px;
+  }
+  .topbar-right {
+    margin-left: auto;
+    order: 1;
+  }
+  .module-links {
+    order: 2;
+    width: 100%;
+    gap: 0;
+    margin-top: 8px;
+    padding: 4px 0 7px;
+    border-top: 1px solid #e0e2e8;
+    justify-content: space-between;
+  }
+  .module-links button {
+    font-size: 12px;
+    padding: 7px 8px;
+    min-height: 34px;
+    flex: 0 1 auto;
+    white-space: nowrap;
+  }
+  .topbar .avatar {
+    width: 29px;
+    height: 29px;
+  }
+  main {
+    padding: 16px 12px 100px;
+  }
+  .page-heading {
+    flex-direction: row;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 14px;
+  }
+  .page-heading h1 {
+    font-size: 23px;
+  }
+  .page-heading > .primary {
+    align-self: center;
+    font-size: 13px;
+    padding: 8px 10px;
+  }
+  .toolbar {
+    gap: 7px;
+  }
+  .toolbar .search {
+    max-width: none;
+    flex-basis: 100%;
+  }
+  .toolbar select {
+    max-width: calc(50% - 4px);
+    font-size: 14px;
+    padding: 7px 8px;
+  }
+  .toolbar .segmented {
+    margin-left: 0;
+  }
+  .toolbar .segmented button {
+    min-width: 36px;
+  }
+  .kanban {
+    margin-right: -12px;
+    padding-right: 12px;
+    grid-template-columns: repeat(5, 260px);
+    gap: 9px;
+  }
+  .column-heading h2 {
+    font-size: 15px;
+  }
+  .task-card h3 {
+    font-size: 16px;
+  }
+  .metrics {
+    gap: 8px;
+    margin-bottom: 16px;
+  }
+  .metric {
+    padding: 12px;
+  }
+  .metric-label {
+    font-size: 13px;
+    max-width: calc(100% - 20px);
+  }
+  .metric strong {
+    font-size: 27px;
+  }
+  .metric-icon {
+    padding: 3px;
+    right: 8px;
+    top: 9px;
+  }
+  .panel {
+    padding: 13px;
+  }
+  .project-card {
+    padding: 13px;
+  }
+  .dashboard-bottom {
+    gap: 12px;
+    margin-top: 12px;
+  }
+  .radar-row b,
+  .radar-row time {
+    font-size: 13px;
+  }
+  .dock {
+    width: calc(100% - 16px);
+    bottom: max(8px, env(safe-area-inset-bottom));
+    padding: 4px;
+    gap: 0;
+    border-radius: 11px;
+  }
+  .dock button {
+    min-width: 0;
+    padding: 8px 1px;
+    font-size: 10px;
+    gap: 4px;
+    flex: 1;
+    min-height: 48px;
+  }
+  .dock button svg {
+    width: 20px;
+  }
+  .task-list .task-card {
+    display: block;
+  }
+  .task-list .task-card h3 {
+    margin: 7px 0 10px;
+  }
+  .side-sheet .modal-head {
+    padding: 9px 12px;
+    min-height: 52px;
+  }
+  .task-header {
+    padding: 13px 14px;
+  }
+  .title-input {
+    font-size: 21px;
+    margin-bottom: 8px;
+  }
+  .task-people {
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+  .collaborator-chips {
+    gap: 5px;
+  }
+  .collaborator-chips .check-label {
+    font-size: 13px;
+    min-height: 32px;
+  }
+  .task-header-stats {
+    gap: 8px;
+    margin-top: 10px;
+    padding: 10px 0;
+    grid-template-columns: 1.2fr 1fr 1fr;
+  }
+  .task-header-stats > div {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 3px;
+  }
+  .task-header-stats span {
+    font-size: 12px;
+  }
+  .task-header-stats strong {
+    font-size: 16px;
+  }
+  .task-detail .task-properties {
+    grid-template-columns: 1fr 1fr;
+    gap: 9px;
+  }
+  .task-properties > label:first-child {
+    grid-column: 1 / -1;
+  }
+  .task-body {
+    padding: 14px 14px 24px;
+  }
+  .side-sheet input,
+  .side-sheet select,
+  .side-sheet textarea {
+    font-size: 16px;
+  }
+  .side-sheet .title-input {
+    font-size: 21px;
+  }
+  .side-sheet .task-detail:not(:has(.task-header)) {
+    padding: 14px;
+  }
+  .editor-form {
+    padding: 14px;
+    gap: 12px;
+  }
+  .form-grid {
+    gap: 10px;
+  }
+  .task-detail .form-grid {
+    margin: 10px 0;
+  }
+  .task-workflow .primary,
+  .task-workflow .secondary {
+    font-size: 13px;
+  }
+  .module-header {
+    margin: 0 0 14px;
+  }
+  .module-tabs button {
+    font-size: 13px;
+    padding: 7px 8px;
+  }
+  .employee-hero .text-button {
+    font-size: 13px;
+  }
+  .business-metrics strong {
+    font-size: 23px;
+  }
+  .source-form {
+    gap: 8px;
+  }
+  .calendar-panel {
+    padding: 10px;
+  }
+  .content-card {
+    padding: 0;
+  }
+  .content-card-body {
+    padding: 13px;
+  }
+  .news-card {
+    padding: 14px;
+  }
+  .feed-card h3 {
+    font-size: 15px;
+  }
+  .task-reference {
+    font-size: 13px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  dialog.side-sheet[open] {
+    animation: none;
+  }
+  * {
+    scroll-behavior: auto;
+  }
+}
+
+.toolbar label.search {
+  flex-direction: row;
+  gap: 0;
+  min-height: 36px;
+}
+@media (max-width: 600px) {
+  .dock button {
+    font-size: 11px;
+  }
+}

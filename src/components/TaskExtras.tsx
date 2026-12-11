@@ -145,34 +145,6 @@ export default function TaskExtras({
           }}
         />
       </label>
-      <fieldset className="spaced">
-        <legend>Соисполнители</legend>
-        <div className="form-grid">
-          {state.employees
-            .filter((e) => e.id !== task.ownerId)
-            .map((e) => (
-              <label className="check-label" key={e.id}>
-                <input
-                  type="checkbox"
-                  checked={task.collaboratorIds?.includes(e.id) || false}
-                  onChange={(event) =>
-                    edit(
-                      {
-                        collaboratorIds: event.target.checked
-                          ? [...(task.collaboratorIds || []), e.id]
-                          : (task.collaboratorIds || []).filter(
-                              (id) => id !== e.id,
-                            ),
-                      },
-                      `${event.target.checked ? 'Добавлен' : 'Удален'} соисполнитель: ${e.name}`,
-                    )
-                  }
-                />
-                {e.name}
-              </label>
-            ))}
-        </div>
-      </fieldset>
       <details className="spaced">
         <summary>Бонусы по задаче</summary>
         {state.results
