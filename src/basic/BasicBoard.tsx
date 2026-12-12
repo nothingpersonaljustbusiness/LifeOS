@@ -516,6 +516,7 @@ export default function BasicBoard() {
       </div>
       {task && (
         <BasicTask
+          storageError={error}
           key={task.id}
           task={task}
           state={state}

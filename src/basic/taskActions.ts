@@ -36,14 +36,37 @@ export function moveTask(
   else tasks.push(moved);
   return { ...next, tasks };
 }
+/** Calendar dates are local YYYY-MM-DD values; avoid timezone conversion. */
+export function validateTaskDates(start?: string, due?: string): string {
+  function valid(value: string) {
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(value)) return false;
+    const date = new Date(`${value}T00:00:00Z`);
+    return (
+      !Number.isNaN(date.getTime()) && date.toISOString().slice(0, 10) === value
+    );
+  }
+  if (start && !valid(start)) return 'Укажите корректную дату начала.';
+  if (due && !valid(due)) return 'Укажите корректный дедлайн.';
+  if (start && due && start > due)
+    return 'Дата начала не может быть позже дедлайна.';
+  return '';
+}
+
 export function editTask(
   state: State,
   id: string,
-  patch: Partial<Pick<Task, 'title' | 'description' | 'due' | 'ownerId'>>,
+  patch: Partial<
+    Pick<Task, 'title' | 'description' | 'start' | 'due' | 'ownerId'>
+  >,
 ): State {
   const current = state.tasks.find((t) => t.id === id);
   if (!current) return state;
   const next = { ...current, ...patch };
+  if (Object.hasOwn(patch, 'start')) next.start = patch.start || undefined;
+  const datesChanged =
+    (next.start || '') !== (current.start || '') || next.due !== current.due;
+  // Existing invalid dates must not block unrelated edits to legacy tasks.
+  if (datesChanged && validateTaskDates(next.start, next.due)) return state;
   const messages: string[] = [];
   if (patch.title !== undefined) {
     next.title = patch.title.trim();
@@ -57,6 +80,10 @@ export function editTask(
   )
     messages.push(
       `Описание изменено. Было: «${current.description}». Стало: «${patch.description}».`,
+    );
+  if ((next.start || '') !== (current.start || ''))
+    messages.push(
+      `Дата начала: ${current.start || 'не задана'} → ${next.start || 'не задана'}`,
     );
   if (patch.due !== undefined && patch.due !== current.due)
     messages.push(

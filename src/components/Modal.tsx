@@ -6,10 +6,12 @@ export default function Modal({
   title,
   close,
   children,
+  className = '',
 }: {
   title: string;
   close: () => void;
   children: ReactNode;
+  className?: string;
 }) {
   const ref = useRef<HTMLDialogElement>(null);
   useEffect(() => {
@@ -33,10 +35,13 @@ export default function Modal({
   }, []);
   return (
     <dialog
-      className="side-sheet"
+      className={`side-sheet ${className}`}
       ref={ref}
       aria-label={title}
-      onCancel={close}
+      onCancel={(event) => {
+        event.preventDefault();
+        close();
+      }}
       onClick={(event) => {
         if (event.target !== event.currentTarget) return;
         const rect = event.currentTarget.getBoundingClientRect();
