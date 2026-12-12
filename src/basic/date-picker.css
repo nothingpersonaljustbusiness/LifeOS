@@ -1,0 +1,157 @@
+.board-app .date-picker {
+  width: 100%;
+  min-width: 0;
+  color: #172b4d;
+  font:
+    13px/1.4 -apple-system,
+    BlinkMacSystemFont,
+    'Segoe UI',
+    sans-serif;
+}
+.board-app .date-picker * {
+  box-sizing: border-box;
+}
+.board-app .date-picker button {
+  border: 0;
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+  background: transparent;
+  border-radius: 5px;
+}
+.board-app .date-picker button:focus-visible,
+.board-app .date-picker input:focus-visible {
+  outline: 2px solid #0c66e4;
+  outline-offset: 1px;
+}
+.board-app .date-picker-shortcuts {
+  display: flex;
+  gap: 6px;
+  margin-bottom: 10px;
+}
+.board-app .date-picker-shortcuts button {
+  background: #f1f2f4;
+  padding: 6px 10px;
+  flex: 1;
+}
+.board-app .date-picker-shortcuts button:hover {
+  background: #dceaff;
+}
+.board-app .date-picker-month {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  margin: 2px 0 9px;
+}
+.board-app .date-picker-month > span {
+  font-weight: 600;
+  text-transform: capitalize;
+}
+.board-app .date-picker-month > button {
+  display: grid;
+  place-items: center;
+  padding: 6px;
+}
+.board-app .date-picker-month > button:hover {
+  background: #f1f2f4;
+}
+.board-app .date-picker-week {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 2px;
+}
+.board-app .date-picker-week [role='columnheader'] {
+  padding: 3px 0 7px;
+  text-align: center;
+  font-size: 11px;
+  color: #626f86;
+  font-weight: 500;
+}
+.board-app .date-picker-week [role='gridcell'] {
+  min-width: 0;
+}
+.board-app .date-picker-week button {
+  display: block;
+  width: 100%;
+  height: 30px;
+  margin: 1px 0;
+  padding: 0;
+  text-align: center;
+  font-size: 12px;
+}
+.board-app .date-picker-week button:hover {
+  background: #e9f2ff;
+}
+.board-app .date-picker-week button.outside-month {
+  color: #8993a5;
+}
+.board-app .date-picker-week button.today {
+  box-shadow: inset 0 0 0 1px #0c66e4;
+  color: #0c66e4;
+  font-weight: 650;
+}
+.board-app .date-picker-week button.selected {
+  background: #0c66e4;
+  color: #fff;
+  font-weight: 650;
+}
+.board-app .date-picker-manual {
+  display: flex;
+  align-items: flex-end;
+  gap: 7px;
+  border-top: 1px solid #e6e9ef;
+  padding-top: 11px;
+  margin-top: 10px;
+}
+.board-app .date-picker-manual > label {
+  flex: 1;
+  min-width: 0;
+}
+.board-app .date-picker-manual label > span {
+  display: block;
+  font-size: 11px;
+  color: #626f86;
+  margin-bottom: 4px;
+}
+.board-app .date-picker-manual input {
+  font: inherit;
+  background: #fff;
+  color: #172b4d;
+  border: 1px solid #b8c3d4;
+  border-radius: 4px;
+  padding: 7px 8px;
+  width: 100%;
+  min-width: 0;
+  height: 33px;
+}
+.board-app .date-picker .date-picker-save {
+  background: #0c66e4;
+  color: #fff;
+  font-size: 12px;
+  padding: 7px 10px;
+  height: 33px;
+}
+.board-app .date-picker .date-picker-save:hover {
+  background: #0055cc;
+}
+.board-app .date-picker .date-picker-clear {
+  margin-top: 9px;
+  width: 100%;
+  padding: 6px 10px;
+  color: #626f86;
+  font-size: 12px;
+}
+.board-app .date-picker .date-picker-clear:hover {
+  background: #f1f2f4;
+  color: #172b4d;
+}
+.board-app .date-picker-error {
+  color: #ae2e24;
+  margin: 7px 0 0;
+  font-size: 12px;
+}
+
+.board-app .property-popover .date-picker {
+  padding: 0 12px 12px;
+}

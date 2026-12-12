@@ -1,0 +1,229 @@
+.property-picker {
+  min-width: 0;
+  position: relative;
+}
+.board-app .property-value {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  max-width: 100%;
+  min-height: 32px;
+  padding: 5px 8px;
+  margin-left: -8px;
+  font-size: 13px;
+  line-height: 1.4;
+  border-radius: 6px;
+  border: 1px solid transparent;
+  text-align: left;
+  transition:
+    background 0.12s,
+    border-color 0.12s;
+}
+.board-app .property-value:hover,
+.board-app .property-value[aria-expanded='true'] {
+  background: #f1f4f9;
+  border-color: #e6eaf1;
+}
+.property-value > span:not(.detail-person-avatar):not(.status-dot) {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.property-value .property-chevron {
+  margin-left: 4px;
+  color: #8993a5;
+  opacity: 0;
+  transition: opacity 0.12s;
+}
+.property-value:hover .property-chevron,
+.property-value:focus-visible .property-chevron,
+.property-value[aria-expanded='true'] .property-chevron {
+  opacity: 1;
+}
+.board-app .property-value.is-placeholder {
+  color: #7a869a;
+}
+.board-app .property-value.is-overdue {
+  color: #ae2e24;
+}
+.property-value.is-overdue:before {
+  content: '';
+  width: 5px;
+  height: 5px;
+  background: #e2483d;
+  border-radius: 50%;
+}
+.board-app .property-value.is-status {
+  background: #edf2fa;
+  color: #245797;
+  margin-left: 0;
+  padding: 5px 9px;
+  font-size: 12px;
+}
+.property-value.is-status .property-chevron {
+  opacity: 1;
+}
+.status-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #579dff;
+  flex-shrink: 0;
+}
+.status-dot.done {
+  background: #22a06b;
+}
+.status-dot.todo {
+  background: #8993a5;
+}
+.board-app .property-popover {
+  position: fixed;
+  z-index: 30;
+  width: 304px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  background: white;
+  border: 1px solid #dfe4ec;
+  border-radius: 10px;
+  box-shadow:
+    0 10px 30px #091e4226,
+    0 2px 6px #091e421a;
+  color: #172b4d;
+  outline: none;
+}
+.property-popover-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 11px 13px 8px;
+  font-size: 12px;
+  font-weight: 600;
+  color: #626f86;
+}
+.board-app .property-popover-heading > button {
+  width: 25px;
+  height: 25px;
+  display: grid;
+  place-items: center;
+  border-radius: 5px;
+  color: #626f86;
+}
+.board-app .property-popover-heading > button:hover {
+  background: #f1f2f4;
+}
+.property-search {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin: 0 12px 9px;
+  padding: 0 8px;
+  border: 1px solid #dce1e8;
+  border-radius: 6px;
+  color: #8993a5;
+}
+.board-app .property-search input {
+  width: 100%;
+  min-width: 0;
+  border: 0;
+  background: transparent;
+  font-size: 13px;
+  padding: 7px 0;
+  outline: none;
+}
+.property-search:focus-within {
+  border-color: #579dff;
+  box-shadow: 0 0 0 2px #e9f2ff;
+}
+.property-options {
+  padding: 0 6px 7px;
+  max-height: 260px;
+  overflow-y: auto;
+}
+.board-app .property-option {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  padding: 8px;
+  border-radius: 5px;
+  font-size: 13px;
+  text-align: left;
+}
+.board-app .property-option:hover,
+.board-app .property-option:focus-visible {
+  background: #f1f4f9;
+}
+.board-app .property-option[aria-pressed='true'] {
+  background: #e9f2ff;
+  color: #0c66e4;
+}
+.property-option > span:not(.detail-person-avatar):not(.status-dot) {
+  flex: 1;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.property-options-empty {
+  padding: 10px;
+  font-size: 12px;
+  color: #626f86;
+}
+.detail-person-avatar.unassigned {
+  background: #f1f2f4;
+  color: #8993a5;
+}
+.property-date-muted {
+  color: #8993a5;
+  font-size: 11px;
+  margin-left: 1px;
+}
+.detail-property {
+  gap: 12px;
+}
+.detail-description {
+  border-radius: 6px;
+}
+.board-app .detail-description-editor {
+  border: 1px solid #cdd6e3;
+  border-radius: 7px;
+  background: #fff;
+  box-shadow: 0 1px 2px #091e4208;
+}
+.board-app .detail-description-editor:focus {
+  outline: 2px solid #cce0ff;
+  outline-offset: 1px;
+  border-color: #579dff;
+}
+.detail-title:focus {
+  background: #f7f9fc !important;
+}
+.detail-person-avatar {
+  font-size: 10px !important;
+}
+@media (max-width: 650px) {
+  .board-app .property-value {
+    min-height: 38px;
+    font-size: 14px;
+  }
+  .property-value .property-chevron {
+    opacity: 0.65;
+  }
+  .board-app .property-popover {
+    border-radius: 12px;
+  }
+  .board-app .property-search input {
+    font-size: 16px;
+  }
+  .board-app .property-option {
+    min-height: 42px;
+  }
+  .property-date-muted {
+    font-size: 12px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .board-app .property-value,
+  .property-value .property-chevron {
+    transition: none;
+  }
+}

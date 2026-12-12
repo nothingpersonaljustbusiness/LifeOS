@@ -20,16 +20,23 @@ test('basic board edits, moves, logs and persists tasks independently of lab', a
     .locator('.basic-card')
     .filter({ hasText: 'Проверить новую доску' });
   await card.click();
-  const sheet = page.getByRole('dialog');
-  await sheet.getByLabel('Ответственный', { exact: true }).selectOption('me');
-  await sheet.getByLabel('Дедлайн', { exact: true }).fill('2027-01-20');
+  const sheet = page.getByRole('dialog', { name: 'Карточка задачи' });
+  await sheet
+    .getByRole('button', { name: 'Ответственный', exact: true })
+    .click();
+  await sheet.getByRole('button', { name: 'Я', exact: true }).click();
+  await sheet.getByRole('button', { name: 'Дедлайн', exact: true }).click();
+  await sheet.getByLabel('Дедлайн: ввести дату').fill('20.01.2027');
+  await sheet.getByRole('button', { name: 'Сохранить', exact: true }).click();
+  await sheet.getByRole('button', { name: 'Добавить описание…' }).click();
   await sheet
     .getByLabel('Описание', { exact: true })
     .fill('Подготовить финальный макет');
   await sheet.getByRole('button', { name: 'Сохранить описание' }).click();
-  await sheet.getByLabel('Колонка', { exact: true }).selectOption('В работе');
+  await sheet.getByRole('button', { name: 'Колонка', exact: true }).click();
+  await sheet.getByRole('button', { name: 'В работе', exact: true }).click();
   await expect(sheet.locator('.history-entry')).toHaveCount(5);
-  await sheet.locator('.basic-task-body').evaluate((el) => {
+  await sheet.locator('.detail-main').evaluate((el) => {
     el.scrollTop = 0;
   });
   await page.screenshot({
@@ -97,7 +104,7 @@ test('mobile board and right sheet fit the viewport', async ({ page }) => {
     path: 'test-results/basic-mobile.png',
   });
   await page.locator('.basic-card').first().click();
-  const sheet = page.getByRole('dialog');
+  const sheet = page.getByRole('dialog', { name: 'Карточка задачи' });
   await expect(sheet).toBeVisible();
   expect((await sheet.boundingBox())!.width).toBeCloseTo(390, 0);
   expect(await sheet.evaluate((e) => e.scrollWidth <= innerWidth)).toBeTruthy();
