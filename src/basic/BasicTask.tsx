@@ -14,6 +14,7 @@ import { changeStage, overdue, type State, type Task } from '../lib/model';
 import { editTask, lists, validateTaskDates } from './taskActions';
 import type { Update } from '../components/TaskDetail';
 import './task-detail.css';
+import TaskBlocks from './TaskBlocks';
 import SelectProperty from './SelectProperty';
 import DateProperty from './DateProperty';
 
@@ -402,6 +403,7 @@ export default function BasicTask({
               </button>
             )}
           </section>
+          <TaskBlocks task={task} state={state} update={update} />
           <p className="detail-save-note">
             <Check size={12} />
             Поля сохраняются автоматически

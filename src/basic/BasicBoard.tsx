@@ -32,6 +32,7 @@ import {
   type ListStage,
 } from './taskActions';
 import BasicTask from './BasicTask';
+import ProjectBoard from './ProjectBoard';
 import './board.css';
 
 function initials(name: string) {
@@ -138,6 +139,7 @@ function Card({
 }
 export default function BasicBoard() {
   const { state, update, error, backup } = useWorkspace();
+  const [view, setView] = useState<'overview' | 'tasks'>('tasks');
   const [project, setProject] = useState('all'),
     [query, setQuery] = useState(''),
     [owner, setOwner] = useState('all');
@@ -171,6 +173,7 @@ export default function BasicBoard() {
   };
   function choose(id: string) {
     setProject(id);
+    setView(id === 'all' ? 'tasks' : 'overview');
     setSidebar(false);
     setComposer(null);
   }
@@ -345,33 +348,53 @@ export default function BasicBoard() {
               <span className="board-task-count">{tasks.length}</span>
             </div>
             <div className="board-controls">
-              <label className="owner-filter">
-                <Users size={16} />
-                <select
-                  aria-label="Фильтр ответственных"
-                  value={owner}
-                  onChange={(e) => setOwner(e.target.value)}
-                >
-                  <option value="all">Все участники</option>
-                  <option value="none">Без ответственного</option>
-                  {state.employees.map((e) => (
-                    <option key={e.id} value={e.id}>
-                      {e.name}
-                    </option>
-                  ))}
-                </select>
-                <ChevronDown size={14} />
-              </label>
-              {(query || owner !== 'all') && (
-                <button
-                  className="clear-filters"
-                  onClick={() => {
-                    setQuery('');
-                    setOwner('all');
-                  }}
-                >
-                  Сбросить
-                </button>
+              {project !== 'all' && (
+                <div className="project-view-switch">
+                  <button
+                    aria-pressed={view === 'overview'}
+                    onClick={() => setView('overview')}
+                  >
+                    Обзор
+                  </button>
+                  <button
+                    aria-pressed={view === 'tasks'}
+                    onClick={() => setView('tasks')}
+                  >
+                    Канбан
+                  </button>
+                </div>
+              )}
+              {(project === 'all' || view === 'tasks') && (
+                <>
+                  <label className="owner-filter">
+                    <Users size={16} />
+                    <select
+                      aria-label="Фильтр ответственных"
+                      value={owner}
+                      onChange={(e) => setOwner(e.target.value)}
+                    >
+                      <option value="all">Все участники</option>
+                      <option value="none">Без ответственного</option>
+                      {state.employees.map((e) => (
+                        <option key={e.id} value={e.id}>
+                          {e.name}
+                        </option>
+                      ))}
+                    </select>
+                    <ChevronDown size={14} />
+                  </label>
+                  {(query || owner !== 'all') && (
+                    <button
+                      className="clear-filters"
+                      onClick={() => {
+                        setQuery('');
+                        setOwner('all');
+                      }}
+                    >
+                      Сбросить
+                    </button>
+                  )}
+                </>
               )}
             </div>
           </div>
@@ -387,131 +410,148 @@ export default function BasicBoard() {
               </button>
             </p>
           )}
-          <div className="basic-board-lists" aria-label="Доска задач">
-            {lists.map((list) => {
-              const items = tasks.filter(
-                (t) => listStage(t.stage) === list.stage,
-              );
-              return (
-                <section
-                  className={'basic-list ' + (dragging ? 'can-drop' : '')}
-                  aria-label={list.title}
-                  key={list.stage}
-                  onDragOver={(e) => {
-                    e.preventDefault();
-                    e.dataTransfer.dropEffect = 'move';
-                  }}
-                  onDrop={(e) => {
-                    e.preventDefault();
-                    move(e.dataTransfer.getData('text/plain'), list.stage);
-                  }}
-                >
-                  <div className="basic-list-heading">
-                    <h2>{list.title}</h2>
-                    <span>{items.length}</span>
-                  </div>
-                  <div className="basic-list-cards">
-                    {items.map((t) => (
-                      <Card
-                        key={t.id}
-                        task={t}
-                        state={state}
-                        open={setSelected}
-                        dragging={dragging}
-                        setDragging={setDragging}
-                        move={move}
-                      />
-                    ))}
-                    {!items.length && (
-                      <p className="empty-list">
-                        {query || owner !== 'all'
-                          ? 'Нет задач по фильтру'
-                          : 'Пока нет задач'}
-                      </p>
-                    )}
-                  </div>
-                  {composer === list.stage ? (
-                    <form
-                      className="card-composer"
-                      onSubmit={(e) => {
-                        e.preventDefault();
-                        const form = e.currentTarget;
-                        const data = new FormData(form);
-                        const title = String(data.get('title')).trim();
-                        if (!title) return;
-                        const projectId =
-                          project === 'all'
-                            ? String(data.get('project'))
-                            : project;
-                        update((s) => addTask(s, title, projectId, list.stage));
-                        setQuery('');
-                        setOwner('all');
-                        form.reset();
-                        form.querySelector('textarea')?.focus();
-                      }}
-                    >
-                      <textarea
-                        autoFocus
-                        name="title"
-                        aria-label={'Название новой задачи: ' + list.title}
-                        placeholder="Что нужно сделать?"
-                        maxLength={240}
-                        rows={3}
-                        required
-                        onKeyDown={(e) => {
-                          if (e.key === 'Escape') {
-                            e.preventDefault();
-                            setComposer(null);
-                          }
-                          if (
-                            e.key === 'Enter' &&
-                            !e.shiftKey &&
-                            !e.nativeEvent.isComposing
-                          ) {
-                            e.preventDefault();
-                            e.currentTarget.form?.requestSubmit();
-                          }
-                        }}
-                      />
-                      {project === 'all' && (
-                        <select
-                          name="project"
-                          aria-label="Доска новой задачи"
-                          required
-                        >
-                          {state.projects.map((p) => (
-                            <option key={p.id} value={p.id}>
-                              {p.title}
-                            </option>
-                          ))}
-                        </select>
+          {project !== 'all' && view === 'overview' ? (
+            <ProjectBoard
+              key={project}
+              project={state.projects.find((p) => p.id === project)!}
+              state={state}
+              update={update}
+              openTask={setSelected}
+              showTasks={() => setView('tasks')}
+              newTask={() => {
+                setView('tasks');
+                setComposer('Входящие');
+              }}
+            />
+          ) : (
+            <div className="basic-board-lists" aria-label="Доска задач">
+              {lists.map((list) => {
+                const items = tasks.filter(
+                  (t) => listStage(t.stage) === list.stage,
+                );
+                return (
+                  <section
+                    className={'basic-list ' + (dragging ? 'can-drop' : '')}
+                    aria-label={list.title}
+                    key={list.stage}
+                    onDragOver={(e) => {
+                      e.preventDefault();
+                      e.dataTransfer.dropEffect = 'move';
+                    }}
+                    onDrop={(e) => {
+                      e.preventDefault();
+                      move(e.dataTransfer.getData('text/plain'), list.stage);
+                    }}
+                  >
+                    <div className="basic-list-heading">
+                      <h2>{list.title}</h2>
+                      <span>{items.length}</span>
+                    </div>
+                    <div className="basic-list-cards">
+                      {items.map((t) => (
+                        <Card
+                          key={t.id}
+                          task={t}
+                          state={state}
+                          open={setSelected}
+                          dragging={dragging}
+                          setDragging={setDragging}
+                          move={move}
+                        />
+                      ))}
+                      {!items.length && (
+                        <p className="empty-list">
+                          {query || owner !== 'all'
+                            ? 'Нет задач по фильтру'
+                            : 'Пока нет задач'}
+                        </p>
                       )}
-                      <div className="basic-form-actions">
-                        <button className="basic-primary">
-                          Добавить задачу
-                        </button>
-                        <button
-                          type="button"
-                          aria-label="Закрыть добавление задачи"
-                          onClick={() => setComposer(null)}
-                        >
-                          <X size={20} />
-                        </button>
-                      </div>
-                    </form>
-                  ) : (
-                    <button
-                      className="add-card-button"
-                      onClick={() => setComposer(list.stage)}
-                    >
-                      <Plus size={18} />
-                      Добавить карточку
-                    </button>
-                  )}
-                </section>
-              );
-            })}
-          </div>
+                    </div>
+                    {composer === list.stage ? (
+                      <form
+                        className="card-composer"
+                        onSubmit={(e) => {
+                          e.preventDefault();
+                          const form = e.currentTarget;
+                          const data = new FormData(form);
+                          const title = String(data.get('title')).trim();
+                          if (!title) return;
+                          const projectId =
+                            project === 'all'
+                              ? String(data.get('project'))
+                              : project;
+                          update((s) =>
+                            addTask(s, title, projectId, list.stage),
+                          );
+                          setQuery('');
+                          setOwner('all');
+                          form.reset();
+                          form.querySelector('textarea')?.focus();
+                        }}
+                      >
+                        <textarea
+                          autoFocus
+                          name="title"
+                          aria-label={'Название новой задачи: ' + list.title}
+                          placeholder="Что нужно сделать?"
+                          maxLength={240}
+                          rows={3}
+                          required
+                          onKeyDown={(e) => {
+                            if (e.key === 'Escape') {
+                              e.preventDefault();
+                              setComposer(null);
+                            }
+                            if (
+                              e.key === 'Enter' &&
+                              !e.shiftKey &&
+                              !e.nativeEvent.isComposing
+                            ) {
+                              e.preventDefault();
+                              e.currentTarget.form?.requestSubmit();
+                            }
+                          }}
+                        />
+                        {project === 'all' && (
+                          <select
+                            name="project"
+                            aria-label="Доска новой задачи"
+                            required
+                          >
+                            {state.projects.map((p) => (
+                              <option key={p.id} value={p.id}>
+                                {p.title}
+                              </option>
+                            ))}
+                          </select>
+                        )}
+                        <div className="basic-form-actions">
+                          <button className="basic-primary">
+                            Добавить задачу
+                          </button>
+                          <button
+                            type="button"
+                            aria-label="Закрыть добавление задачи"
+                            onClick={() => setComposer(null)}
+                          >
+                            <X size={20} />
+                          </button>
+                        </div>
+                      </form>
+                    ) : (
+                      <button
+                        className="add-card-button"
+                        onClick={() => setComposer(list.stage)}
+                      >
+                        <Plus size={18} />
+                        Добавить карточку
+                      </button>
+                    )}
+                  </section>
+                );
+              })}
+            </div>
+          )}
         </main>
       </div>
       {task && (

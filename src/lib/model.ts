@@ -33,6 +33,9 @@ export interface Task {
   tags?: string[];
   start?: string;
   acceptance?: string;
+  blocks?: ('checklist' | 'tags')[];
+  checklist?: { id: string; text: string; done: boolean }[];
+  extraFields?: { id: string; label: string; value: string }[];
 }
 export interface Entry {
   id: string;
@@ -58,7 +61,26 @@ export interface Source {
   title: string;
   url: string;
 }
+export interface Resource {
+  id: string;
+  projectId: string;
+  taskId?: string;
+  folderId?: string;
+  title: string;
+  kind: 'link' | 'file';
+  url?: string;
+  size?: number;
+  mime?: string;
+  at: string;
+}
+export interface DocumentFolder {
+  id: string;
+  projectId: string;
+  title: string;
+}
 export interface State extends Business {
+  resources?: Resource[];
+  documentFolders?: DocumentFolder[];
   version: 2;
   projects: Project[];
   tasks: Task[];
