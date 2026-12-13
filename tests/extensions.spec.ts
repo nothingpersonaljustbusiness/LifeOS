@@ -102,6 +102,9 @@ test('project widgets organize task resources, folders and members independently
   await page.getByLabel('Название папки').fill('Материалы');
   await page.getByRole('button', { name: 'Сохранить папку' }).click();
   await page
+    .getByRole('button', { name: 'Материалы · 0', exact: true })
+    .click();
+  await page
     .getByRole('button', { name: 'Добавить документ', exact: true })
     .click();
   await page.getByRole('button', { name: 'Ссылка', exact: true }).click();
@@ -110,6 +113,7 @@ test('project widgets organize task resources, folders and members independently
   await page
     .getByRole('button', { name: 'Добавить ссылку', exact: true })
     .click();
+  await page.getByRole('button', { name: 'Закрыть документы' }).click();
   await page
     .getByRole('button', { name: 'Выбрать участников проекта' })
     .click();
@@ -125,13 +129,45 @@ test('project widgets organize task resources, folders and members independently
   await page
     .getByRole('button', { name: 'Мой супер-апп', exact: true })
     .click();
+  await page
+    .getByRole('button', { name: 'Материалы · 1', exact: true })
+    .click();
   await expect(page.getByRole('link', { name: 'Референсы' })).toBeVisible();
   await page.getByLabel('Папка: Референсы').selectOption('');
-  await page.getByRole('button', { name: /^Материалы/ }).click();
+  const finder = page.getByRole('dialog', { name: 'Документы проекта' });
+  await finder.getByRole('button', { name: /^Материалы/ }).click();
   await expect(page.getByRole('link', { name: 'Референсы' })).toHaveCount(0);
-  await page.getByRole('button', { name: /^Все документы/ }).click();
+  await finder.getByRole('button', { name: /^Все документы/ }).click();
+  await expect(finder.getByRole('link', { name: 'Референсы' })).toBeVisible();
+  await finder.getByLabel('Поиск документов').fill('нет совпадений');
+  await expect(finder.getByText('Ничего не найдено')).toBeVisible();
+  await finder.getByLabel('Поиск документов').fill('Реф');
+  await expect(finder.getByRole('link', { name: 'Референсы' })).toBeVisible();
   await page.screenshot({
-    path: 'test-results/project-widgets.png',
+    path: 'test-results/project-finder.png',
+    animations: 'disabled',
+  });
+  await page.getByRole('button', { name: 'Свернуть документы' }).click();
+  await expect(finder).toHaveCount(0);
+  await page
+    .getByRole('navigation', { name: 'Панель рабочего стола' })
+    .getByRole('button', { name: 'Документы проекта' })
+    .click();
+  await expect(page.getByRole('link', { name: 'Референсы' })).toBeVisible();
+  await page.getByRole('button', { name: 'Развернуть документы' }).click();
+  await expect(finder).toHaveClass(/maximized/);
+  await page.getByRole('button', { name: 'Обычный размер окна' }).click();
+  await page.getByRole('button', { name: 'Закрыть документы' }).click();
+  await page.getByRole('button', { name: 'Скрыть виджет задач' }).click();
+  await expect(
+    page.getByRole('region', { name: 'Задачи проекта' }),
+  ).toHaveCount(0);
+  await page.getByRole('button', { name: 'Показать виджет задач' }).click();
+  await expect(
+    page.getByRole('region', { name: 'Задачи проекта' }),
+  ).toBeVisible();
+  await page.screenshot({
+    path: 'test-results/project-desktop.png',
     animations: 'disabled',
   });
   await page
@@ -159,7 +195,44 @@ test('project widgets organize task resources, folders and members independently
     ),
   ).toBeTruthy();
   await page.screenshot({
-    path: 'test-results/project-widgets-mobile.png',
+    path: 'test-results/project-desktop-mobile.png',
     animations: 'disabled',
   });
+});
+
+test('mobile desktop opens task and document windows without overflow', async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto('/');
+  await page.getByRole('button', { name: 'Показать доски' }).click();
+  await page
+    .getByRole('button', { name: 'Мой супер-апп', exact: true })
+    .click();
+  await page
+    .getByRole('region', { name: 'Задачи проекта' })
+    .getByRole('button', { name: /Собрать первый прототип/ })
+    .click();
+  await expect(
+    page.getByRole('dialog', { name: 'Карточка задачи' }),
+  ).toBeVisible();
+  await page.getByRole('button', { name: 'Закрыть', exact: true }).click();
+  await page
+    .getByRole('navigation', { name: 'Панель рабочего стола' })
+    .getByRole('button', { name: 'Документы проекта' })
+    .click();
+  const finder = page.getByRole('dialog', { name: 'Документы проекта' });
+  await expect(finder).toBeVisible();
+  expect(
+    await finder.evaluate((el) => el.scrollWidth <= el.clientWidth),
+  ).toBeTruthy();
+  const box = await finder.boundingBox();
+  expect(box!.x).toBeGreaterThanOrEqual(0);
+  expect(box!.x + box!.width).toBeLessThanOrEqual(390);
+  await page.screenshot({
+    path: 'test-results/project-finder-mobile.png',
+    animations: 'disabled',
+  });
+  await page.keyboard.press('Escape');
+  await expect(finder).toHaveCount(0);
 });
