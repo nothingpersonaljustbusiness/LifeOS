@@ -1,0 +1,253 @@
+.team-app {
+  min-height: 100dvh;
+  background: #f4f6fa;
+  color: #25334a;
+}
+.team-header {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 14px 22px;
+  background: white;
+  border-bottom: 1px solid #e4e8ee;
+}
+.team-header > b {
+  margin-right: auto;
+}
+.team-header small {
+  font-weight: 400;
+  color: #718099;
+}
+.team-layout {
+  display: flex;
+  min-height: calc(100dvh - 60px);
+}
+.team-layout > aside {
+  width: 210px;
+  flex-shrink: 0;
+  padding: 20px;
+  background: #edf1f8;
+}
+.team-layout > aside > button {
+  display: block;
+  width: 100%;
+  text-align: left;
+  padding: 10px;
+  border-radius: 7px;
+  margin-bottom: 5px;
+}
+.team-layout > aside > button[aria-pressed='true'] {
+  background: #d9e7ff;
+  color: #165dbe;
+}
+.team-layout > main {
+  padding: 22px;
+  flex: 1;
+  min-width: 0;
+}
+.team-title {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.team-title h1 {
+  font-size: 22px;
+  margin-right: auto;
+}
+.team-columns {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(210px, 1fr));
+  gap: 14px;
+  overflow: auto;
+  padding: 15px 0;
+}
+.team-columns > section {
+  background: #e9edf3;
+  border-radius: 12px;
+  padding: 12px;
+  min-height: 200px;
+}
+.team-columns h2 {
+  font-size: 13px;
+  margin: 0 0 15px;
+}
+.team-columns h2 small {
+  color: #77869b;
+}
+.board-app .team-card {
+  background: white;
+  border-radius: 8px;
+  box-shadow: 0 1px 2px #18294620;
+  width: 100%;
+  text-align: left;
+  padding: 13px;
+  margin-bottom: 9px;
+}
+.team-card b {
+  font-size: 14px;
+  font-weight: 500;
+  display: block;
+}
+.team-card span,
+.team-card time {
+  display: block;
+  font-size: 12px;
+  color: #718099;
+  margin-top: 8px;
+}
+.team-form {
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.team-form form {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.team-form fieldset {
+  border: 0;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  min-width: 0;
+}
+.team-form label,
+.team-login label {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 12px;
+  color: #61718a;
+}
+.team-form input,
+.team-form textarea,
+.team-form select,
+.team-login input {
+  width: 100%;
+  border: 1px solid #d8e0ec;
+  background: white;
+  border-radius: 6px;
+  padding: 9px;
+  font: inherit;
+  color: #25334a;
+}
+.team-form textarea {
+  resize: vertical;
+  font-size: 14px;
+}
+.team-form .team-check {
+  flex-direction: row;
+  align-items: center;
+  padding: 7px 0;
+}
+.team-check input {
+  width: auto;
+}
+.team-fields {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+.team-form h3 {
+  margin: 12px 0 0;
+  font-size: 14px;
+}
+.team-form button,
+.team-title button,
+.team-login button {
+  background: #e6effe;
+  border: 0;
+  border-radius: 6px;
+  color: #165dbe;
+  padding: 8px 12px;
+  font: inherit;
+  font-size: 13px;
+  cursor: pointer;
+  align-self: flex-start;
+}
+.team-form button:disabled {
+  opacity: 0.5;
+  cursor: wait;
+}
+.team-comment {
+  border-top: 1px solid #e8edf4;
+  padding-top: 12px;
+}
+.team-comment small {
+  font-size: 11px;
+  color: #7f8ca0;
+}
+.team-comment p {
+  font-size: 13px;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.team-error {
+  background: #fff0ed;
+  color: #a32e20;
+  padding: 12px;
+  font-size: 13px;
+}
+.team-login {
+  max-width: 380px;
+  margin: 12vh auto;
+  padding: 24px;
+  background: white;
+  border-radius: 16px;
+  font-family: system-ui;
+  color: #25334a;
+}
+.team-login form {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+.team-login small {
+  color: #718099;
+  font-size: 12px;
+}
+.team-form details summary {
+  font-size: 12px;
+  cursor: pointer;
+}
+.team-form input[type='file'] {
+  font-size: 12px;
+}
+@media (max-width: 700px) {
+  .team-layout {
+    flex-direction: column;
+  }
+  .team-layout > aside {
+    display: flex;
+    width: 100%;
+    overflow: auto;
+    padding: 10px;
+    gap: 5px;
+  }
+  .team-layout > aside h3 {
+    display: none;
+  }
+  .team-layout > aside > button {
+    width: auto;
+    white-space: nowrap;
+  }
+  .team-layout > main {
+    padding: 12px;
+  }
+  .team-header {
+    padding: 12px;
+    gap: 8px;
+    font-size: 12px;
+  }
+  .team-form {
+    padding: 16px;
+  }
+  .team-columns {
+    grid-template-columns: repeat(4, 260px);
+  }
+}

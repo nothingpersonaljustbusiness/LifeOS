@@ -1,0 +1,40 @@
+import {PGlite} from '@electric-sql/pglite';
+import {readFileSync} from 'node:fs';
+import assert from 'node:assert/strict';
+const db=new PGlite();
+await db.exec(`create role anon;create role authenticated;create schema auth;create schema storage;
+create table auth.users(id uuid primary key,email text,raw_user_meta_data jsonb default '{}');
+create function auth.uid() returns uuid language sql stable as $$select nullif(current_setting('request.jwt.claim.sub',true),'')::uuid$$;
+grant usage on schema auth,storage to authenticated;grant execute on function auth.uid() to authenticated;
+create table storage.buckets(id text primary key,name text,public boolean,file_size_limit bigint);
+create table storage.objects(id uuid default gen_random_uuid(),bucket_id text,name text,owner_id text);
+alter table storage.objects enable row level security;grant select,insert,delete on storage.objects to authenticated;`);
+await db.exec(readFileSync(new URL('../server/team-schema.sql',import.meta.url),'utf8'));
+const owner='00000000-0000-0000-0000-000000000001',worker='00000000-0000-0000-0000-000000000002',other='00000000-0000-0000-0000-000000000003';
+await db.exec(`insert into auth.users(id,email) values('${owner}','owner@test.dev'),('${worker}','worker@test.dev'),('${other}','other@test.dev');update team_profiles set role='owner' where id='${owner}';`);
+async function login(id){await db.exec(`reset role;set role authenticated;select set_config('request.jwt.claim.sub','${id}',false)`)}
+async function rows(sql){return (await db.query(sql)).rows}
+async function denied(sql){let threw=false;try{await db.exec(sql)}catch{threw=true}assert(threw,sql)}
+await login(owner);
+const p=(await rows(`insert into team_projects(title) values('Team') returning id`))[0].id;
+await db.exec(`insert into team_members values('${p}','${worker}')`);
+const task=(await rows(`insert into team_tasks(project_id,title,owner_id) values('${p}','Task','${worker}') returning id`))[0].id;
+await login(worker);
+assert.equal((await rows('select * from team_tasks')).length,1);
+await db.exec(`update team_tasks set description='Done' where id='${task}'`);
+await denied(`update team_tasks set status='done' where id='${task}'`);
+await denied(`update team_tasks set owner_id=null where id='${task}'`);
+await denied(`update team_profiles set role='owner' where id='${worker}'`);
+await db.exec(`insert into team_comments(task_id,body) values('${task}','Review please')`);
+await denied(`insert into team_comments(task_id,body,kind) values('${task}','fake log','event')`);
+await db.exec(`insert into storage.objects(bucket_id,name,owner_id) values('team-files','${task}/file','${worker}');insert into team_files(task_id,object_path,title) values('${task}','${task}/file','file.txt')`);
+assert.equal((await rows(`update team_tasks set title='stale' where id='${task}' and version=1 returning id`)).length,0);
+await login(other);assert.equal((await rows('select * from team_tasks')).length,0);assert.equal((await rows('select * from team_projects')).length,0);assert.equal((await rows('select * from team_comments')).length,0);assert.equal((await rows('select * from storage.objects')).length,0);
+await denied(`insert into team_comments(task_id,body) values('${task}','intruder')`);
+await denied(`insert into storage.objects(bucket_id,name) values('team-files','${task}/attack')`);
+await login(owner);await db.exec(`insert into team_members values('${p}','${other}')`);
+await login(other);assert.equal((await rows('select * from team_tasks')).length,1);assert.equal((await rows(`update team_tasks set title='bad' where id='${task}' returning id`)).length,0);await db.exec(`insert into team_comments(task_id,body) values('${task}','Member comment')`);
+await login(owner);await db.exec(`update team_tasks set status='done' where id='${task}'`);
+assert.equal((await rows(`select status from team_tasks where id='${task}'`))[0].status,'done');
+console.log('PASS: schema, project isolation, task editing, acceptance, role escalation, comments, private storage, stale updates');
+await db.close();
