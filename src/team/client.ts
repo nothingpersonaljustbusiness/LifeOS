@@ -27,6 +27,9 @@ export interface Task {
   start_date: string | null;
   status: string;
   version: number;
+  created_at?: string;
+  started_at?: string | null;
+  direction?: string;
 }
 export const stages: Record<string, string> = {
   todo: 'Нужно сделать',

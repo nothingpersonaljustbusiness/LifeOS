@@ -1,6 +1,12 @@
 import { test, expect, type Page } from '@playwright/test';
 async function open(page: Page) {
   await page.goto('/');
+  await expect(
+    page.getByRole('heading', { name: 'Сегодня', exact: true }),
+  ).toBeVisible();
+  if (await page.getByRole('button', { name: 'Показать доски' }).isVisible())
+    await page.getByRole('button', { name: 'Показать доски' }).click();
+  await page.getByRole('button', { name: /Все задачи/ }).click();
   await page
     .locator('.basic-card')
     .filter({
@@ -58,6 +64,12 @@ test('date picker validates range, preserves storage and clears dates', async ({
     .click();
   expect((await saved(page)).due).toBe('2027-01-21');
   await page.reload();
+  await expect(
+    page.getByRole('heading', { name: 'Сегодня', exact: true }),
+  ).toBeVisible();
+  if (await page.getByRole('button', { name: 'Показать доски' }).isVisible())
+    await page.getByRole('button', { name: 'Показать доски' }).click();
+  await page.getByRole('button', { name: /Все задачи/ }).click();
   sheet = await open(page);
   await expect(
     sheet.getByRole('button', { name: 'Дедлайн', exact: true }),

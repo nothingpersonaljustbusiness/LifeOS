@@ -1,0 +1,448 @@
+.board-app.team-app {
+  background: #f8f9fb;
+}
+.team-app .team-header {
+  padding: 10px 20px;
+  font-size: 13px;
+}
+.team-app .team-layout > aside {
+  width: 180px;
+  background: #f0f2f6;
+  padding: 16px 10px;
+  font-size: 13px;
+}
+.team-app .team-layout > main {
+  padding: 16px 22px;
+  overflow: auto;
+}
+.team-app .team-title h1 {
+  font-size: 21px;
+  margin: 5px auto 14px 0;
+}
+.team-app .team-title button {
+  font-size: 12px;
+  padding: 7px 10px;
+}
+.project-dashboard {
+  max-width: 1800px;
+}
+.dash-tools {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0 0 15px;
+  font-size: 12px;
+}
+.dash-tools > span {
+  margin-left: auto;
+  color: #7c8799;
+}
+.dash-search {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: #8590a0;
+}
+.board-app .dash-search input {
+  font-size: 12px;
+  background: transparent;
+  border: 0;
+  padding: 7px 0;
+  width: 170px;
+  outline-offset: 3px;
+}
+.board-app .dash-tools select {
+  font-size: 12px;
+  padding: 6px 9px;
+  border: 1px solid #e3e7ee;
+  border-radius: 6px;
+  background: white;
+}
+.dash-top {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 260px;
+  gap: 16px;
+  align-items: start;
+}
+.dash-board {
+  min-width: 0;
+}
+.team-app .dash-board .team-columns {
+  grid-template-columns: repeat(4, minmax(165px, 1fr));
+  gap: 10px;
+  padding: 0 0 8px;
+}
+.team-app .dash-board .team-columns > section {
+  background: #eef0f4;
+  padding: 9px;
+  border-radius: 9px;
+  min-height: 340px;
+}
+.team-app .dash-board h2 {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  font-weight: 600;
+  margin: 3px 2px 13px;
+}
+.dash-board h2 small {
+  margin-left: auto;
+  font-size: 11px;
+}
+.stage-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #929eaf;
+}
+.stage-dot.doing {
+  background: #5a90e3;
+}
+.stage-dot.review {
+  background: #d9a754;
+}
+.stage-dot.done {
+  background: #5fae8a;
+}
+.dash-card-list {
+  max-height: 410px;
+  overflow: auto;
+}
+.board-app .dash-board .team-card {
+  padding: 11px 10px;
+  margin: 0 0 7px;
+  border: 1px solid #e5e8ee;
+  box-shadow: 0 1px 1px #172b4d09;
+  border-radius: 7px;
+}
+.dash-board .team-card b {
+  font-size: 13px;
+  line-height: 1.5;
+  font-weight: 500;
+  overflow-wrap: anywhere;
+}
+.dash-card-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 5px;
+  margin-top: 11px;
+}
+.dash-card-meta span,
+.dash-card-meta time {
+  font-size: 10px;
+  margin: 0;
+  color: #7a879a;
+}
+.dash-card-meta span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.dash-card-meta time {
+  white-space: nowrap;
+}
+.dash-card-meta .overdue {
+  color: #b54846;
+  background: #fff0ed;
+  padding: 2px 4px;
+  border-radius: 4px;
+}
+.dash-panel {
+  background: white;
+  border: 1px solid #e6e9ef;
+  border-radius: 9px;
+  padding: 14px;
+  min-width: 0;
+}
+.dash-panel header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 13px;
+}
+.dash-panel h2 {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  margin: 0;
+  font-size: 13px;
+  font-weight: 600;
+}
+.dash-panel h2 svg {
+  color: #7d8ba1;
+}
+.dash-panel small {
+  color: #8894a5;
+  font-size: 10px;
+  font-weight: 400;
+}
+.board-app .dash-panel header button {
+  font-size: 11px;
+  color: #4778b5;
+}
+.dash-month {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 10px;
+}
+.dash-month b {
+  font-size: 12px;
+  font-weight: 500;
+  text-transform: capitalize;
+}
+.board-app .dash-month button {
+  padding: 5px;
+  color: #8995a6;
+}
+.dash-days {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 3px;
+  text-align: center;
+}
+.dash-days small {
+  padding-bottom: 6px;
+}
+.board-app .dash-days button {
+  position: relative;
+  font-size: 11px;
+  height: 28px;
+  border-radius: 5px;
+  padding: 0;
+}
+.board-app .dash-days button:hover {
+  background: #eff4fb;
+}
+.dash-days button.muted {
+  color: #c2c9d3;
+}
+.dash-days button.today {
+  color: #246ed1;
+  font-weight: 700;
+  background: #eff5ff;
+}
+.board-app .dash-days button[aria-pressed='true'] {
+  background: #276fd5;
+  color: white;
+}
+.dash-days i {
+  position: absolute;
+  bottom: 2px;
+  left: calc(50% - 2px);
+  width: 3px;
+  height: 3px;
+  border-radius: 50%;
+  background: currentColor;
+}
+.dash-agenda {
+  border-top: 1px solid #edf0f5;
+  margin-top: 12px;
+  padding-top: 10px;
+}
+.board-app .dash-agenda > button {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  text-align: left;
+  font-size: 11px;
+  padding: 8px 0;
+  border-bottom: 1px solid #f4f5f7;
+}
+.dash-agenda button span {
+  flex: 1;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.dash-agenda time {
+  color: #8490a1;
+  font-size: 10px;
+}
+.dash-empty {
+  font-size: 12px;
+  color: #929dac;
+  line-height: 1.6;
+  margin: 10px 0;
+}
+.dash-bottom {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+  margin-top: 16px;
+}
+.dash-documents {
+  max-height: 260px;
+  overflow: auto;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 9px;
+}
+.dash-documents > div {
+  display: flex;
+  gap: 9px;
+  padding: 10px;
+  border: 1px solid #edf0f5;
+  border-radius: 6px;
+  align-items: center;
+}
+.dash-documents > div > svg {
+  color: #7295c4;
+  flex-shrink: 0;
+}
+.dash-documents > div > div {
+  min-width: 0;
+}
+.board-app .dash-documents button {
+  display: block;
+  font-size: 12px;
+  max-width: 100%;
+  text-align: left;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  padding: 0;
+  color: #355a8e;
+}
+.board-app .dash-documents .dash-document-task {
+  font-size: 10px;
+  color: #8a96a8;
+  margin-top: 4px;
+}
+.dash-events {
+  max-height: 260px;
+  overflow: auto;
+}
+.board-app .dash-events > button {
+  display: flex;
+  align-items: flex-start;
+  gap: 9px;
+  text-align: left;
+  width: 100%;
+  padding: 9px 0;
+  border-bottom: 1px solid #f0f2f6;
+}
+.dash-avatar {
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  width: 25px;
+  height: 25px;
+  background: #edf2fb;
+  color: #6688b4;
+  font-size: 11px;
+  flex-shrink: 0;
+}
+.dash-events button > span:nth-child(2) {
+  flex: 1;
+  min-width: 0;
+}
+.dash-events b {
+  font-size: 11px;
+  font-weight: 500;
+}
+.dash-events small {
+  display: block;
+  margin-top: 2px;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.dash-events p {
+  font-size: 12px;
+  margin: 5px 0 0;
+  color: #647189;
+  overflow: hidden;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow-wrap: anywhere;
+}
+.dash-events time {
+  font-size: 10px;
+  color: #9ca6b4;
+  white-space: nowrap;
+  margin-top: 2px;
+}
+.team-app .team-form {
+  gap: 10px;
+  padding: 20px;
+}
+.team-app .team-form input,
+.team-app .team-form select {
+  padding: 7px 9px;
+  font-size: 13px;
+}
+.board-app.team-app .team-form button {
+  background: #edf3fd;
+  border-radius: 6px;
+  color: #3268ad;
+  padding: 7px 10px;
+  font-size: 12px;
+}
+@media (max-width: 1100px) {
+  .dash-top {
+    grid-template-columns: minmax(0, 1fr) 235px;
+  }
+  .team-app .team-layout > aside {
+    width: 155px;
+  }
+  .team-app .team-layout > main {
+    padding: 15px;
+  }
+  .dash-documents {
+    grid-template-columns: 1fr;
+  }
+}
+@media (max-width: 800px) {
+  .dash-top {
+    grid-template-columns: 1fr;
+  }
+  .dash-calendar {
+    max-width: none;
+  }
+  .dash-bottom {
+    grid-template-columns: 1fr;
+  }
+  .team-app .team-layout > aside {
+    width: 100%;
+    padding: 8px;
+  }
+  .dash-tools {
+    flex-wrap: wrap;
+  }
+  .dash-tools > span {
+    display: none;
+  }
+  .dash-days button {
+    min-height: 34px;
+  }
+  .team-app .dash-board .team-columns {
+    grid-template-columns: repeat(4, 205px);
+  }
+  .dash-card-list {
+    max-height: 320px;
+  }
+  .dash-calendar .dash-agenda {
+    max-height: 160px;
+    overflow: auto;
+  }
+  .team-app .team-layout {
+    flex-direction: column;
+  }
+  .team-app .team-layout > aside {
+    display: flex;
+    overflow: auto;
+  }
+  .team-app .team-layout > aside h3 {
+    display: none;
+  }
+  .team-app .team-layout > aside > button {
+    width: auto;
+    white-space: nowrap;
+  }
+}

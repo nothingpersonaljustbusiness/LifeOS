@@ -3,6 +3,12 @@ test('basic board edits, moves, logs and persists tasks independently of lab', a
   page,
 }) => {
   await page.goto('/');
+  await expect(
+    page.getByRole('heading', { name: 'Сегодня', exact: true }),
+  ).toBeVisible();
+  if (await page.getByRole('button', { name: 'Показать доски' }).isVisible())
+    await page.getByRole('button', { name: 'Показать доски' }).click();
+  await page.getByRole('button', { name: /Все задачи/ }).click();
   await expect(page.getByRole('heading', { name: 'Мои задачи' })).toBeVisible();
   await page.screenshot({
     animations: 'disabled',
@@ -51,6 +57,12 @@ test('basic board edits, moves, logs and persists tasks independently of lab', a
       .filter({ hasText: 'Проверить новую доску' }),
   ).toBeVisible();
   await page.reload();
+  await expect(
+    page.getByRole('heading', { name: 'Сегодня', exact: true }),
+  ).toBeVisible();
+  if (await page.getByRole('button', { name: 'Показать доски' }).isVisible())
+    await page.getByRole('button', { name: 'Показать доски' }).click();
+  await page.getByRole('button', { name: /Все задачи/ }).click();
   await expect(card).toBeVisible();
   await card.dragTo(page.getByRole('region', { name: 'Готово', exact: true }));
   await expect(
@@ -59,40 +71,16 @@ test('basic board edits, moves, logs and persists tasks independently of lab', a
       .locator('.basic-card')
       .filter({ hasText: 'Проверить новую доску' }),
   ).toBeVisible();
-  const original = await page.evaluate(() => localStorage.getItem('lifeos.v1'));
-  await page.getByRole('link', { name: 'Тестовая версия' }).click();
-  await expect(page.locator('.lab-banner')).toBeVisible();
-  expect(await page.evaluate(() => localStorage.getItem('lifeos.v1'))).toBe(
-    original,
-  );
-  expect(
-    await page.evaluate(() => localStorage.getItem('lifeos.lab.v1') || ''),
-  ).not.toContain('Проверить новую доску');
-  await page
-    .getByRole('button', { name: 'Копировать основную', exact: true })
-    .click();
-  await page
-    .getByRole('button', { name: 'Заменить тестовые данные', exact: true })
-    .click();
-  await expect(page.locator('.lab-banner')).toBeVisible();
-  expect(
-    await page.evaluate(() =>
-      JSON.parse(localStorage.getItem('lifeos.lab.v1')!).tasks.some(
-        (t: { title: string }) => t.title === 'Проверить новую доску',
-      ),
-    ),
-  ).toBeTruthy();
-  expect(await page.evaluate(() => localStorage.getItem('lifeos.v1'))).toBe(
-    original,
-  );
-  await page
-    .getByRole('link', { name: 'Основная доска', exact: false })
-    .click();
-  await expect(card).toBeVisible();
 });
 test('mobile board and right sheet fit the viewport', async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto('/');
+  await expect(
+    page.getByRole('heading', { name: 'Сегодня', exact: true }),
+  ).toBeVisible();
+  if (await page.getByRole('button', { name: 'Показать доски' }).isVisible())
+    await page.getByRole('button', { name: 'Показать доски' }).click();
+  await page.getByRole('button', { name: /Все задачи/ }).click();
   await expect(page.locator('.basic-card').first()).toBeVisible();
   expect(
     await page.evaluate(

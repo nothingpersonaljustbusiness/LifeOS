@@ -1,7 +1,10 @@
+import TeamToday from './TeamToday';
 import { useEffect, useState } from 'react';
 import type { Session } from '@supabase/supabase-js';
 import { db, stages, type Profile, type Project, type Task } from './client';
 import Modal from '../components/Modal';
+import ProjectDashboard from './ProjectDashboard';
+import Chat from './Chat';
 import '../basic/board.css';
 import './team.css';
 function fail(error: unknown) {
@@ -94,6 +97,7 @@ function Workspace({ userId }: { userId: string }) {
       [],
     ),
     [project, setProject] = useState(''),
+    [home, setHome] = useState(true),
     [selected, setSelected] = useState<string | null>(null),
     [error, setError] = useState(''),
     [busy, setBusy] = useState(false),
@@ -173,12 +177,22 @@ function Workspace({ userId }: { userId: string }) {
       )}
       <div className="team-layout">
         <aside>
+          <button
+            className="home-nav"
+            aria-pressed={home}
+            onClick={() => setHome(true)}
+          >
+            Сегодня
+          </button>
           <h3>Проекты</h3>
           {projects.map((p) => (
             <button
               key={p.id}
-              aria-pressed={current?.id === p.id}
-              onClick={() => setProject(p.id)}
+              aria-pressed={!home && current?.id === p.id}
+              onClick={() => {
+                setProject(p.id);
+                setHome(false);
+              }}
             >
               {p.title}
             </button>
@@ -186,7 +200,19 @@ function Workspace({ userId }: { userId: string }) {
           {admin && <button onClick={() => setCreate(true)}>＋ Проект</button>}
         </aside>
         <main>
-          {!loaded ? (
+          {home ? (
+            <TeamToday
+              tasks={tasks}
+              projects={projects}
+              userId={userId}
+              loading={!loaded}
+              openTask={setSelected}
+              openProject={(id) => {
+                setProject(id);
+                setHome(false);
+              }}
+            />
+          ) : !loaded ? (
             <p>Загружаем пространство…</p>
           ) : !current ? (
             <p>
@@ -224,40 +250,15 @@ function Workspace({ userId }: { userId: string }) {
                   </>
                 )}
               </div>
-              <div className="team-columns">
-                {Object.entries(stages).map(([key, title]) => (
-                  <section key={key}>
-                    <h2>
-                      {title}{' '}
-                      <small>
-                        {list.filter((t) => t.status === key).length}
-                      </small>
-                    </h2>
-                    {list
-                      .filter((t) => t.status === key)
-                      .map((t) => (
-                        <button
-                          className="team-card"
-                          key={t.id}
-                          onClick={() => setSelected(t.id)}
-                        >
-                          <b>{t.title}</b>
-                          <span>
-                            {profiles.find((p) => p.id === t.owner_id)?.name ||
-                              'Не назначен'}
-                          </span>
-                          {t.due && (
-                            <time>
-                              {new Date(t.due + 'T12:00:00').toLocaleDateString(
-                                'ru-RU',
-                              )}
-                            </time>
-                          )}
-                        </button>
-                      ))}
-                  </section>
-                ))}
-              </div>
+              <ProjectDashboard
+                key={current.id}
+                projectId={current.id}
+                userId={userId}
+                admin={admin}
+                tasks={list}
+                profiles={profiles}
+                openTask={setSelected}
+              />
             </>
           )}
         </main>
@@ -280,6 +281,7 @@ function Workspace({ userId }: { userId: string }) {
                   .single();
                 if (error) throw error;
                 setProject(data.id);
+                setHome(false);
                 setCreate(false);
                 setAssign(true);
               });
@@ -404,6 +406,7 @@ function TaskSheet({
         .from('team_comments')
         .select('*')
         .eq('task_id', task.id)
+        .eq('kind', 'event')
         .order('created_at'),
       db!
         .from('team_files')
@@ -555,6 +558,17 @@ function TaskSheet({
                 />
               </label>
             </div>
+            <label>
+              Направление
+              <input
+                value={draft.direction || ''}
+                maxLength={100}
+                placeholder="PR, SMM, обучение…"
+                onChange={(e) =>
+                  setDraft({ ...draft, direction: e.target.value })
+                }
+              />
+            </label>
             <details>
               <summary>Соисполнители · {draft.collaborators.length}</summary>
               {people.map((p) => (
@@ -580,7 +594,7 @@ function TaskSheet({
               Описание
               <textarea
                 aria-label="Описание"
-                  rows={5}
+                rows={5}
                 value={draft.description}
                 onChange={(e) =>
                   setDraft({ ...draft, description: e.target.value })
@@ -630,13 +644,11 @@ function TaskSheet({
                     .from('team-files')
                     .upload(path, file);
                   if (error) throw error;
-                  const result = await db!
-                    .from('team_files')
-                    .insert({
-                      task_id: task.id,
-                      object_path: path,
-                      title: file.name,
-                    });
+                  const result = await db!.from('team_files').insert({
+                    task_id: task.id,
+                    object_path: path,
+                    title: file.name,
+                  });
                   if (result.error) {
                     await db!.storage.from('team-files').remove([path]);
                     throw result.error;
@@ -646,55 +658,24 @@ function TaskSheet({
             />
           </label>
         )}
-        <h3>Обсуждение и история</h3>
-        <form
-          onSubmit={(e) => {
-            e.preventDefault();
-            const form = e.currentTarget;
-            const body = String(new FormData(form).get('body')).trim();
-            if (!body) return;
-            void act(async () => {
-              const { error } = await db!
-                .from('team_comments')
-                .insert({ task_id: task.id, body });
-              if (error) throw error;
-              form.reset();
-            });
-          }}
-        >
-          <textarea
-            name="body"
-            placeholder="Комментарий или ссылка на документ"
-            aria-label="Комментарий"
-            required
-            maxLength={10000}
-          />
-          <button disabled={busy}>Отправить</button>
-        </form>
-        {comments.map((c) => (
-          <article className="team-comment" key={c.id}>
-            <small>
-              {profiles.find((p) => p.id === c.author_id)?.name} ·{' '}
-              {new Date(c.created_at).toLocaleString('ru-RU')}
-            </small>
-            <p>
-              {c.body.split(/(https?:\/\/[^\s]+)/g).map((part, i) =>
-                /^https?:\/\//.test(part) ? (
-                  <a
-                    key={i}
-                    href={part}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                  >
-                    {part}
-                  </a>
-                ) : (
-                  part
-                ),
-              )}
-            </p>
-          </article>
-        ))}
+        <Chat
+          projectId={task.project_id}
+          taskId={task.id}
+          profiles={profiles}
+          tasks={[task]}
+          userId={userId}
+        />
+        <details>
+          <summary>История изменений</summary>
+          {comments
+            .filter((c) => c.kind === 'event')
+            .map((c) => (
+              <article className="team-comment" key={c.id}>
+                <small>{new Date(c.created_at).toLocaleString('ru-RU')}</small>
+                <p>{c.body}</p>
+              </article>
+            ))}
+        </details>
       </div>
     </Modal>
   );

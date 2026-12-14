@@ -3,6 +3,12 @@ test('optional task blocks, links and local file survive reload', async ({
   page,
 }) => {
   await page.goto('/');
+  await expect(
+    page.getByRole('heading', { name: 'Сегодня', exact: true }),
+  ).toBeVisible();
+  if (await page.getByRole('button', { name: 'Показать доски' }).isVisible())
+    await page.getByRole('button', { name: 'Показать доски' }).click();
+  await page.getByRole('button', { name: /Все задачи/ }).click();
   await page
     .locator('.basic-card')
     .filter({ hasText: 'Собрать первый прототип' })
@@ -56,6 +62,12 @@ test('optional task blocks, links and local file survive reload', async ({
     sheet.getByRole('button', { name: 'Скачать: brief.txt' }),
   ).toBeVisible();
   await page.reload();
+  await expect(
+    page.getByRole('heading', { name: 'Сегодня', exact: true }),
+  ).toBeVisible();
+  if (await page.getByRole('button', { name: 'Показать доски' }).isVisible())
+    await page.getByRole('button', { name: 'Показать доски' }).click();
+  await page.getByRole('button', { name: /Все задачи/ }).click();
   await page
     .locator('.basic-card')
     .filter({ hasText: 'Собрать первый прототип' })
@@ -90,6 +102,12 @@ test('project widgets organize task resources, folders and members independently
 }) => {
   await page.setViewportSize({ width: 1440, height: 960 });
   await page.goto('/');
+  await expect(
+    page.getByRole('heading', { name: 'Сегодня', exact: true }),
+  ).toBeVisible();
+  if (await page.getByRole('button', { name: 'Показать доски' }).isVisible())
+    await page.getByRole('button', { name: 'Показать доски' }).click();
+  await page.getByRole('button', { name: /Все задачи/ }).click();
   await page
     .getByRole('button', { name: 'Мой супер-апп', exact: true })
     .click();
@@ -126,6 +144,12 @@ test('project widgets organize task resources, folders and members independently
       .filter({ hasText: 'SMM · 1' }),
   ).toBeVisible();
   await page.reload();
+  await expect(
+    page.getByRole('heading', { name: 'Сегодня', exact: true }),
+  ).toBeVisible();
+  if (await page.getByRole('button', { name: 'Показать доски' }).isVisible())
+    await page.getByRole('button', { name: 'Показать доски' }).click();
+  await page.getByRole('button', { name: /Все задачи/ }).click();
   await page
     .getByRole('button', { name: 'Мой супер-апп', exact: true })
     .click();
@@ -205,6 +229,12 @@ test('mobile desktop opens task and document windows without overflow', async ({
 }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto('/');
+  await expect(
+    page.getByRole('heading', { name: 'Сегодня', exact: true }),
+  ).toBeVisible();
+  if (await page.getByRole('button', { name: 'Показать доски' }).isVisible())
+    await page.getByRole('button', { name: 'Показать доски' }).click();
+  await page.getByRole('button', { name: /Все задачи/ }).click();
   await page.getByRole('button', { name: 'Показать доски' }).click();
   await page
     .getByRole('button', { name: 'Мой супер-апп', exact: true })

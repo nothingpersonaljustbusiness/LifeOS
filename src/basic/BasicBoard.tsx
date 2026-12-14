@@ -1,3 +1,5 @@
+import Today from '../today/Today';
+import { downloadFile, safeLink } from './resources';
 import { useState, type FormEvent } from 'react';
 import {
   AlignLeft,
@@ -6,7 +8,6 @@ import {
   ChevronDown,
   Columns3,
   Download,
-  FlaskConical,
   Menu,
   Plus,
   Search,
@@ -139,7 +140,7 @@ function Card({
 }
 export default function BasicBoard() {
   const { state, update, error, backup } = useWorkspace();
-  const [view, setView] = useState<'overview' | 'tasks'>('tasks');
+  const [view, setView] = useState<'today' | 'overview' | 'tasks'>('today');
   const [project, setProject] = useState('all'),
     [query, setQuery] = useState(''),
     [owner, setOwner] = useState('all');
@@ -193,7 +194,7 @@ export default function BasicBoard() {
     setNewBoard(false);
   }
   return (
-    <div className="board-app">
+    <div className="board-app home-theme">
       <header className="board-topbar">
         <button
           className="board-menu-button"
@@ -203,18 +204,30 @@ export default function BasicBoard() {
         >
           <Menu size={20} />
         </button>
-        <button className="board-brand" onClick={() => choose('all')}>
+        <button
+          className="board-brand"
+          onClick={() => {
+            setView('today');
+            setSidebar(false);
+          }}
+        >
           <Columns3 size={23} />
           <b>LifeOS</b>
         </button>
-        <span className="edition-label">Основная</span>
+
         <label className="board-search">
           <Search size={17} />
           <input
             aria-label="Поиск задач"
             placeholder="Поиск задач"
             value={query}
-            onChange={(e) => setQuery(e.target.value)}
+            onChange={(e) => {
+              setQuery(e.target.value);
+              if (view === 'today') {
+                setProject('all');
+                setView('tasks');
+              }
+            }}
           />
           {query && (
             <button
@@ -226,14 +239,6 @@ export default function BasicBoard() {
             </button>
           )}
         </label>
-        <a
-          className="lab-link"
-          href="/lab/"
-          title="Тестовая версия с отдельными данными"
-        >
-          <FlaskConical size={17} />
-          <span>Тестовая версия</span>
-        </a>
         <button
           className="board-icon-button"
           title="Скачать резервную копию"
@@ -268,9 +273,18 @@ export default function BasicBoard() {
               <small>Задачи и проекты</small>
             </div>
           </div>
+          <button
+            className="home-nav"
+            onClick={() => {
+              setView('today');
+              setSidebar(false);
+            }}
+          >
+            Сегодня
+          </button>
           <div className="sidebar-section">
             <div className="sidebar-heading">
-              <h2>Доски</h2>
+              <h2>Проекты</h2>
               <button
                 title="Создать доску"
                 aria-label="Создать доску"
@@ -281,7 +295,8 @@ export default function BasicBoard() {
             </div>
             <button
               className={
-                'board-nav-item ' + (project === 'all' ? 'selected' : '')
+                'board-nav-item ' +
+                (project === 'all' && view !== 'today' ? 'selected' : '')
               }
               onClick={() => choose('all')}
             >
@@ -342,62 +357,64 @@ export default function BasicBoard() {
           </div>
         </aside>
         <main className="basic-board-main">
-          <div className="board-heading">
-            <div className="board-title-line">
-              <h1>{title}</h1>
-              <span className="board-task-count">{tasks.length}</span>
-            </div>
-            <div className="board-controls">
-              {project !== 'all' && (
-                <div className="project-view-switch">
-                  <button
-                    aria-pressed={view === 'overview'}
-                    onClick={() => setView('overview')}
-                  >
-                    Обзор
-                  </button>
-                  <button
-                    aria-pressed={view === 'tasks'}
-                    onClick={() => setView('tasks')}
-                  >
-                    Канбан
-                  </button>
-                </div>
-              )}
-              {(project === 'all' || view === 'tasks') && (
-                <>
-                  <label className="owner-filter">
-                    <Users size={16} />
-                    <select
-                      aria-label="Фильтр ответственных"
-                      value={owner}
-                      onChange={(e) => setOwner(e.target.value)}
-                    >
-                      <option value="all">Все участники</option>
-                      <option value="none">Без ответственного</option>
-                      {state.employees.map((e) => (
-                        <option key={e.id} value={e.id}>
-                          {e.name}
-                        </option>
-                      ))}
-                    </select>
-                    <ChevronDown size={14} />
-                  </label>
-                  {(query || owner !== 'all') && (
+          {view !== 'today' && (
+            <div className="board-heading">
+              <div className="board-title-line">
+                <h1>{title}</h1>
+                <span className="board-task-count">{tasks.length}</span>
+              </div>
+              <div className="board-controls">
+                {project !== 'all' && (
+                  <div className="project-view-switch">
                     <button
-                      className="clear-filters"
-                      onClick={() => {
-                        setQuery('');
-                        setOwner('all');
-                      }}
+                      aria-pressed={view === 'overview'}
+                      onClick={() => setView('overview')}
                     >
-                      Сбросить
+                      Обзор
                     </button>
-                  )}
-                </>
-              )}
+                    <button
+                      aria-pressed={view === 'tasks'}
+                      onClick={() => setView('tasks')}
+                    >
+                      Канбан
+                    </button>
+                  </div>
+                )}
+                {(project === 'all' || view === 'tasks') && (
+                  <>
+                    <label className="owner-filter">
+                      <Users size={16} />
+                      <select
+                        aria-label="Фильтр ответственных"
+                        value={owner}
+                        onChange={(e) => setOwner(e.target.value)}
+                      >
+                        <option value="all">Все участники</option>
+                        <option value="none">Без ответственного</option>
+                        {state.employees.map((e) => (
+                          <option key={e.id} value={e.id}>
+                            {e.name}
+                          </option>
+                        ))}
+                      </select>
+                      <ChevronDown size={14} />
+                    </label>
+                    {(query || owner !== 'all') && (
+                      <button
+                        className="clear-filters"
+                        onClick={() => {
+                          setQuery('');
+                          setOwner('all');
+                        }}
+                      >
+                        Сбросить
+                      </button>
+                    )}
+                  </>
+                )}
+              </div>
             </div>
-          </div>
+          )}
           {error && (
             <p className="basic-error" role="alert">
               {error}{' '}
@@ -410,7 +427,41 @@ export default function BasicBoard() {
               </button>
             </p>
           )}
-          {project !== 'all' && view === 'overview' ? (
+          {view === 'today' ? (
+            <Today
+              tasks={state.tasks.map((t) => ({
+                id: t.id,
+                projectId: t.projectId,
+                title: t.title,
+                due: t.due,
+                done: t.stage === 'Готово',
+                doing: t.stage === 'В работе',
+                mine:
+                  t.owner === 'Я' ||
+                  state.employees.some(
+                    (e) =>
+                      e.role === 'Владелец' &&
+                      (t.ownerId === e.id || t.owner === e.name),
+                  ),
+              }))}
+              projects={state.projects}
+              openTask={setSelected}
+              openProject={choose}
+              files={[...(state.resources || [])]
+                .sort((a, b) => b.at.localeCompare(a.at))
+                .map((r) => ({
+                  id: r.id,
+                  title: r.title,
+                  projectId: r.projectId,
+                  open: () => {
+                    if (r.kind === 'file') return downloadFile(r);
+                    const url = safeLink(r.url || '');
+                    if (url) window.open(url, '_blank', 'noopener,noreferrer');
+                    else throw new Error('Некорректная ссылка');
+                  },
+                }))}
+            />
+          ) : project !== 'all' && view === 'overview' ? (
             <ProjectBoard
               key={project}
               project={state.projects.find((p) => p.id === project)!}
